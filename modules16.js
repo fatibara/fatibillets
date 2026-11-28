@@ -182,4 +182,4 @@ addEventListener('keydown', e => { if (e.key === 'Escape') A.orgMenuClose(); });
 
 Object.assign(EN, { 'Événements à la une': 'Featured events', 'Trajets populaires': 'Popular routes', 'Votre billet en 3 étapes': 'Your ticket in 3 steps', 'Paiements acceptés': 'Accepted payments', 'Créer un événement': 'Create an event', 'Replier le menu': 'Collapse menu', 'Commencer': 'Get started', "J'ai déjà un compte": 'I already have an account' });
 
-boot();
+// boot() est désormais appelé par modules17.js.
