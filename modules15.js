@@ -151,4 +151,4 @@ Object.assign(A, {
 });
 Object.assign(EN, { 'Lignes populaires': 'Popular routes', 'Nos compagnies de transport': 'Our transport companies', 'Comment ça marche ?': 'How it works', 'Prochains départs': 'Next departures', 'Devenir partenaire': 'Become a partner', 'Installer': 'Install', 'Plus tard': 'Later' });
 
-boot();
+// boot() est désormais appelé par modules16.js.
