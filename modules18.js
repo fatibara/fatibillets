@@ -89,4 +89,4 @@ Object.assign(A, { stDays(el) { UI.stDays = +el.dataset.v; render(); } });
 
 Object.assign(EN, { 'Statistiques': 'Statistics', 'Statistiques de la plateforme': 'Platform statistics', 'Meilleurs événements': 'Top events', 'Meilleurs organisateurs': 'Top organizers', 'Par catégorie': 'By category', 'Par ville': 'By city' });
 
-boot();
+// boot() est désormais appelé par modules19.js.
