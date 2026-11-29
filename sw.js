@@ -1,7 +1,7 @@
 // FatiBillets — service worker : rend l'application installable et garde une copie du site pour un affichage sans connexion.
 // Toujours le réseau d'abord (les mises à jour arrivent tout de suite) ; la copie ne sert que si Internet est coupé.
 // Seuls les fichiers du site sont gardés : jamais les données Supabase ni les paiements.
-const CACHE = 'fatibillets-v23';
+const CACHE = 'fatibillets-v24';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html', './style.css', './logo.png', './icon-192.png']).catch(() => {}))); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(K => Promise.all(K.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

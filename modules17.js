@@ -364,4 +364,4 @@ F.signup = async (f, form) => {
 
 Object.assign(EN, { 'Confirmer le mot de passe': 'Confirm password', 'Mon compte': 'My account', 'Paramètres': 'Settings', 'Moyens de paiement': 'Payment methods', 'Aide et support': 'Help and support', 'Mes réservations': 'My bookings', 'Mes votes': 'My votes', 'Mes cagnottes': 'My fundraisers', 'Mes inscriptions': 'My registrations', 'Tableau de bord': 'Dashboard', 'Se déconnecter': 'Sign out', 'Se connecter': 'Sign in', 'Créer un compte': 'Create an account', 'Préférences': 'Preferences', 'Confidentialité': 'Privacy', 'Sécurité': 'Security', 'Profil': 'Profile' });
 
-boot();
+// boot() est désormais appelé par modules18.js.

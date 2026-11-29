@@ -1023,3 +1023,23 @@ body.lite .hm-slide,body.lite .hm-main,body.lite .hm-th{background-image:linear-
 }
 /* v23 : en haut, il ne reste que la cloche (le compte et « Mes billets » sont dans le menu) */
 .hd-tk[hidden],#auth:empty{display:none!important}
+
+/* ---------- v24 : administration (menu latéral) et statistiques ---------- */
+.adm-av{background:var(--navy);color:#fff;border-color:var(--navy)}.adm-av .ic{width:20px;height:20px}
+.st-chart{display:flex;align-items:flex-end;gap:2px;height:190px;padding-top:6px;border-bottom:1px solid var(--line)}
+.st-chart span{flex:1;min-width:2px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;cursor:default}
+.st-chart i{display:block;width:100%}
+.st-chart i.t{background:var(--o);border-radius:3px 3px 0 0}.st-chart i.o{background:var(--navy);order:2}
+.st-chart span:hover i.t{background:var(--o-d)}
+.lg.st-t,.lg.st-o{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:-1px;margin-right:4px}.lg.st-t{background:var(--o)}.lg.st-o{background:var(--navy)}
+.hb{display:flex;flex-direction:column;gap:9px}
+.hb-r{display:grid;grid-template-columns:minmax(90px,38%) 1fr auto;gap:10px;align-items:center;font-size:.86rem}
+.hb-l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;color:var(--navy)}
+.hb-b{height:10px;border-radius:99px;background:var(--o-50);overflow:hidden}.hb-b i{display:block;height:100%;border-radius:99px;background:var(--o)}
+.hb-v{font-weight:700;color:var(--navy);white-space:nowrap;font-size:.82rem}
+.st-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.st-grid h3{display:flex;align-items:center;gap:8px;margin:0 0 12px;color:var(--navy)}.st-grid h3 .ic{color:var(--o)}
+.st-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.st-nums span{display:flex;flex-direction:column;background:#FBF8F5;border-radius:12px;padding:10px}
+.st-nums b{font-size:1.05rem;color:var(--navy);word-break:break-word}.st-nums small{color:var(--mut);font-size:.72rem}
+@media(max-width:860px){.st-grid{grid-template-columns:1fr}.st-nums{grid-template-columns:1fr 1fr}.st-chart{height:140px}.hb-r{grid-template-columns:minmax(80px,40%) 1fr auto}}
