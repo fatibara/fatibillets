@@ -73,9 +73,9 @@ function umMenu() {
 }
 function hdAuth() {
   const a = $('#auth'); if (!a) return;
-  a.innerHTML = ME ? `<div class="um"><button type="button" class="um-btn" data-a="umToggle" aria-haspopup="true" aria-expanded="false">${av17h()}<span class="um-n">${esc(firstName())}</span>${ic('chev')}</button><div class="um-menu" role="menu">${umMenu()}</div></div>`
-    : `<a class="btn s ghost" href="#/connexion">Se connecter</a><a class="btn s" href="#/connexion" data-a="goSignup">Créer un compte</a>`;
-  const tk = $('#hdTk'); if (tk) tk.hidden = role() === 'vendeur';
+  // En haut, sur téléphone comme sur ordinateur, il ne reste que la cloche : le compte et « Mes billets » sont dans le menu.
+  a.innerHTML = '';
+  const tk = $('#hdTk'); if (tk) tk.hidden = true;
   topbarSync();
 }
 const _nav17 = nav;
@@ -89,7 +89,8 @@ nav = function (p, h) {
   const L = [['#/', 'Billetterie', 'Accueil', 'home', '', ['', 'e']], ['#/billets', 'Mes billets', 'Billets', 'ticket', 'm-only', ['billets', 'commande']], ['#/transport', 'Transport', 'Transport', 'bus', '', ['transport', 'voyage', 'colis', 'compagnie']],
     ['#/votes', 'Votes', 'Votes', 'vote', 'd-only', ['votes', 'vote']], ['#/cagnottes', 'Cagnottes', 'Cagnottes', 'heart', 'd-only', ['cagnottes', 'cagnotte']], ['#/inscriptions', 'Inscriptions', 'Inscriptions', 'form', 'd-only', ['inscriptions', 'inscription']],
     proM ? [proM[0], proM[1], proM[2], proM[3], 'm-only', proM[4]] : ['#/compte/reservations', 'Mes réservations', 'Réservations', 'list', 'm-only', ['__res']],
-    ME ? ['#/compte', 'Mon compte', 'Compte', 'user', 'm-only', ['compte']] : ['#/connexion', 'Connexion', 'Compte', 'user', 'm-only', ['connexion']]];
+    ['#/billets', 'Mes billets', 'Billets', 'ticket', 'd-only', ['billets', 'commande']],
+    ME ? ['#/compte', 'Mon compte', 'Compte', 'user', '', ['compte']] : ['#/connexion', 'Se connecter', 'Compte', 'user', '', ['connexion']]];
   const cur = p[0] === 'compte' && p[1] === 'reservations' ? '__res' : p[0];
   $('#nav').innerHTML = L.map(([u, t, s, i, c, m]) => `<a href="${u}" class="${c || ''} ${m.includes(cur) && !(cur === 'compte' && u !== '#/compte') ? 'on' : ''}">${ic(i)}<span class="n-full">${t}</span><span class="n-short">${s}</span></a>`).join('');
   hdAuth();
@@ -342,6 +343,25 @@ render = async function () {
   return _render17.apply(this, arguments);
 };
 
-Object.assign(EN, { 'Mon compte': 'My account', 'Paramètres': 'Settings', 'Moyens de paiement': 'Payment methods', 'Aide et support': 'Help and support', 'Mes réservations': 'My bookings', 'Mes votes': 'My votes', 'Mes cagnottes': 'My fundraisers', 'Mes inscriptions': 'My registrations', 'Tableau de bord': 'Dashboard', 'Se déconnecter': 'Sign out', 'Se connecter': 'Sign in', 'Créer un compte': 'Create an account', 'Préférences': 'Preferences', 'Confidentialité': 'Privacy', 'Sécurité': 'Security', 'Profil': 'Profile' });
+/* =====================================================================
+   5. CRÉATION DE COMPTE : MOT DE PASSE SAISI DEUX FOIS
+   ===================================================================== */
+const PWD2 = '<label class="f">Confirmer le mot de passe<input name="password2" type="password" required minlength="8" autocomplete="new-password" placeholder="Saisissez-le une deuxième fois"></label>';
+const _cnx17 = VIEWS.connexion;
+VIEWS.connexion = async p => {
+  const h = await _cnx17(p); if (!/data-f="signup"/.test(h) || h.includes('name="password2"')) return h;
+  const pw = '<label class="f">Mot de passe<input name="password" type="password" required minlength="8" autocomplete="new-password"></label>';
+  // Formulaire complet (profils) : e-mail sur toute la largeur, puis les deux mots de passe côte à côte.
+  const g = `<div class="g2"><label class="f">E-mail<input name="email" type="email" required autocomplete="email"></label>${pw}</div>`;
+  if (h.includes(g)) return h.replace(g, `<label class="f">E-mail<input name="email" type="email" required autocomplete="email"></label><div class="g2">${pw}${PWD2}</div>`);
+  return h.replace(pw, pw + PWD2);
+};
+const _signup17 = F.signup;
+F.signup = async (f, form) => {
+  if ((f.get('password') || '') !== (f.get('password2') || '')) { const i = form && form.querySelector('[name="password2"]'); if (i) { i.value = ''; i.focus(); } throw new Error('Les deux mots de passe ne sont pas identiques. Saisissez-les à nouveau.'); }
+  return _signup17(f, form);
+};
+
+Object.assign(EN, { 'Confirmer le mot de passe': 'Confirm password', 'Mon compte': 'My account', 'Paramètres': 'Settings', 'Moyens de paiement': 'Payment methods', 'Aide et support': 'Help and support', 'Mes réservations': 'My bookings', 'Mes votes': 'My votes', 'Mes cagnottes': 'My fundraisers', 'Mes inscriptions': 'My registrations', 'Tableau de bord': 'Dashboard', 'Se déconnecter': 'Sign out', 'Se connecter': 'Sign in', 'Créer un compte': 'Create an account', 'Préférences': 'Preferences', 'Confidentialité': 'Privacy', 'Sécurité': 'Security', 'Profil': 'Profile' });
 
 boot();

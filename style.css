@@ -1021,3 +1021,5 @@ body.lite .hm-slide,body.lite .hm-main,body.lite .hm-th{background-image:linear-
   .wal-row .link{font-size:.76rem;white-space:nowrap}.wal-row .pill17{font-size:.64rem;padding:2px 8px}
   .set-row .sw17{margin-left:auto}
 }
+/* v23 : en haut, il ne reste que la cloche (le compte et « Mes billets » sont dans le menu) */
+.hd-tk[hidden],#auth:empty{display:none!important}
