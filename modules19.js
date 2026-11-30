@@ -10,6 +10,8 @@
 /* =====================================================================
    0. OUTILS
    ===================================================================== */
+const PR = ev => (ev && ev.practical && typeof ev.practical === 'object' ? ev.practical : {});
+const doorsTxt = ev => PR(ev).doors ? 'Portes ' + PR(ev).doors : '';
 const evOf = id => (DATA && DATA.events ? DATA.events.find(e => e.id === id) : null) || null;
 const dateOf = (ev, at) => ev ? ev.dates.find(d => Math.abs(d.start - ts(at)) < 6e4) || null : null;
 const SITE = () => (DATA && DATA.site) || {};
@@ -21,6 +23,9 @@ const ACCESS_RULES = ev => [
   'Billet nominatif : une pièce d\'identité peut être demandée à l\'entrée.',
   'Un seul passage par billet : toute copie est refusée après le premier contrôle.',
   'Non remboursable, sauf annulation de l\'événement.',
+  ...(PR(ev).forbidden ? ['Objets interdits : ' + PR(ev).forbidden + '.'] : []),
+  ...(PR(ev).age ? ['Âge : ' + PR(ev).age + '.'] : []),
+  ...(PR(ev).dress ? ['Tenue : ' + PR(ev).dress + '.'] : []),
   ...(ev && ev.access ? [ev.access] : []),
 ];
 const logoImg = (cls = '') => `<img src="logo.png" alt="FatiBillet" class="tk-logo ${cls}" width="1002" height="326">`;
@@ -36,7 +41,7 @@ ticketCard = function (k, o, actions = true) {
   return `<div class="etk-wrap"><article class="etk ${k.status !== 'valide' ? 'is-off' : ''}">
     <div class="etk-top" style="${img}"><div class="etk-org"><span>${esc(o.event.org_name || 'FatiBillets')} présente</span><span class="etk-cat">${esc(k.tier)}</span></div>
       <div class="etk-tt">${ev && (ev.category || ev.slogan) ? `<small>${esc(ev.slogan || ev.category)}</small>` : ''}<h3>${esc(o.event.name)}</h3></div></div>
-    <div class="etk-grid">${fld('Date', esc(dFmt(o.starts_at)), new Date(ts(o.starts_at)).getFullYear())}${fld('Horaires', 'Début ' + hFmt(o.starts_at), d && d.end ? 'Fin ' + hFmt(d.end) : '')}
+    <div class="etk-grid">${fld('Date', esc(dFmt(o.starts_at)), new Date(ts(o.starts_at)).getFullYear())}${fld('Horaires', doorsTxt(ev) || 'Début ' + hFmt(o.starts_at), doorsTxt(ev) ? 'Début ' + hFmt(o.starts_at) : d && d.end ? 'Fin ' + hFmt(d.end) : '')}${PR(ev).entrance ? fld('Entrée', esc(PR(ev).entrance)) : ''}
       ${fld('Lieu', esc(o.event.venue || '—'), esc([o.event.city, ev && ev.country].filter(Boolean).join(', ')))}${fld('Placement', k.seat ? 'Place ' + esc(k.seat) : 'Placement libre', esc(k.tier))}
       ${fld('Titulaire', esc(holder))}${fld('Prix', fmt(k.price, o.currency))}</div>
     <div class="etk-cut"></div>
@@ -44,11 +49,17 @@ ticketCard = function (k, o, actions = true) {
     ${band('FATIBILLET · BILLET AUTHENTIQUE · ' + holder.toUpperCase())}
   </article>
   <div class="etk-meta"><span class="etk-st ${sc}"><i></i>${esc(st)}</span><span class="xs mut">${ic('user')} Billet nominatif : une pièce d'identité peut être demandée à l'entrée.</span></div>
+  ${actions ? tkInfos(ev) : ''}
   ${actions ? `<div class="etk-acts noprint"><button class="tka" data-a="tkPdf" data-order="${o.id}" data-code="${esc(k.code)}">${ic('download')} Billet PDF</button>
     ${o.event.venue || o.event.city ? `<a class="tka" href="${mapsUrl(o.event.venue, o.event.city, ev && ev.country)}" target="_blank" rel="noopener noreferrer">${ic('pin')} Itinéraire</a>` : ''}
     ${ev ? `<button class="tka" data-a="ics" data-id="${ev.id}">${ic('cal')} Calendrier</button>${ev.organizer_id ? `<a class="tka" href="#/organisateur/${ev.organizer_id}">${ic('user')} Organisateur</a>` : ''}` : ''}</div>` : ''}
   </div>`;
 };
+
+function tkInfos(ev) {
+  const P = PR(ev), L = [['clock', 'Ouverture des portes', P.doors], ['pin', 'Entrée', P.entrance], ['pin', 'Accès et parking', [P.access, P.parking].filter(Boolean).join(' · ')], ['users', 'Personnes à mobilité réduite', P.pmr], ['shield', 'Objets interdits', P.forbidden], ['user', 'Âge et tenue', [P.age, P.dress].filter(Boolean).join(' · ')]].filter(x => x[2]);
+  return L.length ? `<div class="tki"><b>Infos pratiques</b>${L.map(([i, l, v]) => `<div class="tki-r">${ic(i)}<span><b>${l}</b><small>${esc(v)}</small></span></div>`).join('')}</div>` : '';
+}
 
 /* =====================================================================
    2. E-BILLET A4 (PDF)
@@ -59,12 +70,13 @@ async function ebPage(k, o, i, n, orgPhone) {
     <header class="eb-h">${logoImg()}<div><b>E-BILLET</b><span>Commande ${esc(o.id.slice(0, 8).toUpperCase())} · Billet ${i} sur ${n}</span></div></header>
     <p class="eb-note">Imprimez cette page ou présentez le billet dans votre espace FatiBillets (« Mes billets »).</p>
     <div class="eb-tk"><div class="eb-l"><div class="eb-img" style="${ev ? bg(ev, 160) : 'background:#141A33'}"><small>${esc((o.event.org_name || 'FatiBillets') + ' présente' + (ev && ev.category ? ' · ' + ev.category : ''))}</small><h2>${esc(o.event.name)}</h2></div>
-      <div class="eb-grid">${fld('Date', esc(dFmt(o.starts_at)) + ' ' + new Date(ts(o.starts_at)).getFullYear())}${fld('Horaires', 'Début ' + hFmt(o.starts_at) + (d && d.end ? ' · Fin ' + hFmt(d.end) : ''))}${fld('Lieu', esc([o.event.venue, o.event.city].filter(Boolean).join(', ')))}
-      ${fld('Catégorie', esc(k.tier))}${fld('Placement', k.seat ? 'Place ' + esc(k.seat) : 'Placement libre')}${fld('Titulaire', esc(holder))}${fld('Prix', fmt(k.price, o.currency))}${fld('Billet N°', esc(k.code))}${fld('Statut', esc(tkStatus(k)[0]))}</div></div>
+      <div class="eb-grid">${fld('Date', esc(dFmt(o.starts_at)) + ' ' + new Date(ts(o.starts_at)).getFullYear())}${fld('Horaires', (doorsTxt(ev) ? doorsTxt(ev) + ' · ' : '') + 'Début ' + hFmt(o.starts_at) + (d && d.end ? ' · Fin ' + hFmt(d.end) : ''))}${fld('Lieu', esc([o.event.venue, o.event.city].filter(Boolean).join(', ')))}
+      ${fld('Catégorie', esc(k.tier))}${fld('Placement', (PR(ev).entrance ? esc(PR(ev).entrance) + ' · ' : '') + (k.seat ? 'Place ' + esc(k.seat) : 'Placement libre'))}${fld('Titulaire', esc(holder))}${fld('Prix', fmt(k.price, o.currency))}${fld('Billet N°', esc(k.code))}${fld('Statut', esc(tkStatus(k)[0]))}</div></div>
       <div class="eb-r"><b class="eb-cat">${esc(k.tier)}</b><div class="eb-qr">${qrSvg(k.code)}</div><b class="eb-code">${esc(k.code)}</b><span>${k.seat ? 'Place ' + esc(k.seat) : 'Placement libre'}</span><small>Valable pour 1 personne</small></div></div>
     ${band('FATIBILLET · BILLET AUTHENTIQUE · ' + k.code)}
     <div class="eb-cols"><div><h3>Informations importantes</h3><ul class="eb-ul">${ACCESS_RULES(ev).map(r => `<li>${esc(r)}</li>`).join('')}</ul></div>
-      <div><h3>Accès</h3><div class="eb-map">${ic('pin')} ${esc([o.event.venue, o.event.city, ev && ev.country].filter(Boolean).join(', ') || 'Lieu communiqué par l\'organisateur')}</div><p class="sm mut">Itinéraire : ouvrez « Itinéraire » sur votre billet dans l'application.</p></div></div>
+      <div><h3>Accès</h3><div class="eb-map">${ic('pin')} ${esc([o.event.venue, o.event.city, ev && ev.country].filter(Boolean).join(', ') || 'Lieu communiqué par l\'organisateur')}</div>${[PR(ev).access, PR(ev).parking ? 'Parking : ' + PR(ev).parking : '', PR(ev).pmr ? 'Personnes à mobilité réduite : ' + PR(ev).pmr : ''].filter(Boolean).map(x => `<p class="sm" style="margin:6px 0 0">${esc(x)}</p>`).join('')}<p class="sm mut">Itinéraire : ouvrez « Itinéraire » sur votre billet dans l'application.</p></div></div>
+    ${(PR(ev).program || []).length ? `<h3 class="eb-ph">Programme</h3><div class="eb-prog">${PR(ev).program.map(x => `<div><b>${esc(x.time)}</b><span>${esc(x.label)}</span></div>`).join('')}</div>` : ''}
     <footer class="eb-f"><span>Organisateur : ${esc(o.event.org_name || '—')}${orgPhone ? ' · ' + esc(orgPhone) : ''}</span><span>${supportLine() ? 'Assistance FatiBillets : ' + supportLine() : 'Assistance : fatibillets.vercel.app/#/aide'}</span></footer>
   </section>`;
 }
@@ -95,8 +107,8 @@ function offRecto(k, ev) {
   const e = evOf(ev.id), d = dateOf(e, k.date), price = k.price != null ? money(k.price, ev.currency) : '';
   return `<div class="off off-r"><div class="off-m">${guilloche}<div class="off-h"><span>${esc((ev.org_name || ME && ME.org_name || '') + ' présente').toUpperCase()}</span><b class="off-cat">${esc(k.tier)}</b></div>
     <h2>${esc(ev.name)}</h2>${e && (e.slogan || e.category) ? `<em>${esc(e.slogan || e.category)}</em>` : ''}
-    <div class="off-c"><div><small>DATE</small><b>${esc(dFmt(k.date))} ${new Date(ts(k.date)).getFullYear()}</b></div><div><small>HORAIRES</small><b>Début ${hFmt(k.date)}${d && d.end ? '<br>Fin ' + hFmt(d.end) : ''}</b></div><div><small>LIEU</small><b>${esc([ev.venue, ev.city].filter(Boolean).join(', '))}</b></div></div>
-    <div class="off-b"><b>${k.seat ? 'Place ' + esc(k.seat) : 'Placement libre'}${k.holder ? ' · ' + esc(k.holder) : ''}</b>${price ? ` · <span>${price}</span>` : ''}</div><i class="off-holo"></i></div>
+    <div class="off-c"><div><small>DATE</small><b>${esc(dFmt(k.date))} ${new Date(ts(k.date)).getFullYear()}</b></div><div><small>HORAIRES</small><b>${doorsTxt(e) ? doorsTxt(e) + '<br>' : ''}Début ${hFmt(k.date)}${!doorsTxt(e) && d && d.end ? '<br>Fin ' + hFmt(d.end) : ''}</b></div><div><small>LIEU</small><b>${esc([ev.venue, ev.city].filter(Boolean).join(', '))}</b></div></div>
+    <div class="off-b"><b>${PR(e).entrance ? esc(PR(e).entrance) + ' · ' : ''}${k.seat ? 'Place ' + esc(k.seat) : 'Placement libre'}${k.holder ? ' · ' + esc(k.holder) : ''}</b>${price ? ` · <span>${price}</span>` : ''}</div><i class="off-holo"></i></div>
     <div class="off-s">${logoImg('w')}<div class="off-qr">${qrSvg(k.code)}</div><b>N° ${esc(k.code)}</b><span>${esc(k.tier)}</span></div></div>`;
 }
 function offVerso(k, ev) {
@@ -172,4 +184,4 @@ VIEWS.paiement = async p => {
 
 Object.assign(EN, { 'Billet PDF': 'PDF ticket', 'Itinéraire': 'Directions', 'Présentez ce code à l\'entrée': 'Show this code at the entrance', 'Carte d\'embarquement': 'Boarding pass' });
 
-boot();
+// boot() est désormais appelé par modules20.js.
