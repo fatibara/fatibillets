@@ -1403,3 +1403,26 @@ body.gv-page .foot{margin-top:0}
 @media(max-width:1000px){.gvc-grid{grid-template-columns:1fr}.gvc-side{position:static}}
 @media(max-width:720px){.gvc-item{grid-template-columns:1fr}.gvc-img{min-height:150px}.gvc-k{grid-template-columns:1fr 1fr}.gvc-2,.gvc-3{grid-template-columns:1fr}.gvc-sh{flex-wrap:wrap}.gvc-steps{grid-template-columns:1fr 1fr}.gvc-act{flex-direction:column-reverse;gap:8px}.gvc-act .gv-btn{width:100%}}
 .gv .sw17 input:checked+i{background:var(--gacc)}.gv .sw17 i{background:#3A4260}
+
+/* ---------- v30 : espace organisateur entièrement au style gala (menu sombre, pleine hauteur) ---------- */
+.org-shell .org-side{background:#0B1124;border-right:1px solid rgba(255,255,255,.08);color:#F3EEE4;scrollbar-color:#2A3352 transparent}
+.org-shell .os-n b{color:#F3EEE4}.org-shell .os-n small{color:#3FD08C}
+.org-shell .os-av{background:#16203D;border-color:#D4B26A;color:#D4B26A}
+.org-shell .os-g small{color:#6F7894}
+.org-shell .os-g a,.org-shell .os-foot a,.org-shell .os-fold{color:#D9DCE6}
+.org-shell .os-g a .ic,.org-shell .os-foot .ic,.org-shell .os-fold .ic{color:#8A93AB}
+.org-shell .os-g a:hover,.org-shell .os-foot a:hover,.org-shell .os-fold:hover{background:rgba(255,255,255,.06)}
+.org-shell .os-g a.on{background:rgba(212,178,106,.14);color:#E7CF8E;box-shadow:none}.org-shell .os-g a.on .ic{color:#D4B26A}
+.org-shell .os-new{background:#D4B26A;color:#141A33;box-shadow:none}.org-shell .os-new:hover{background:#E0C27F}
+.org-shell .os-foot{border-top-color:rgba(255,255,255,.08)}
+.org-shell .os-close{background:#16203D;color:#D4B26A}
+.org-shell.collapsed .os-g{border-top-color:rgba(255,255,255,.08)}
+.org-main:has(.gvo){background:#0B1124;min-height:calc(100vh - 66px)}
+.gvo{min-height:calc(100vh - 66px)}
+.org-main:has(.gvo) .os-bar{background:#0B1124;border-bottom-color:rgba(255,255,255,.08)}.org-main:has(.gvo) .os-bar b{color:#F3EEE4}
+.org-main:has(.gvo) .os-bar .btn.ghost{background:transparent;color:#E7CF8E;border-color:rgba(212,178,106,.45)}
+.org-shell .os-bar{background:#0B1124;border-bottom-color:rgba(255,255,255,.08)}.org-shell .os-bar b{color:#F3EEE4}.org-shell .os-bar .btn.ghost{background:transparent;color:#E7CF8E;border-color:rgba(212,178,106,.45)}
+body:has(.gvo) .foot{margin-top:0}
+.gvo .gv-h1.s{font-size:clamp(1.9rem,3.4vw,2.6rem)}
+.gvc-item{transition:border-color .15s}.gvc-item:hover{border-color:rgba(212,178,106,.45)}
+@media(max-width:900px){.org-main:has(.gvo){min-height:calc(100vh - 58px)}}
