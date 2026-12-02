@@ -65,7 +65,7 @@ VIEWS.vote = async p => {
     ${P.show.countdown && ts(c.ends_at) > Date.now() ? gvCd(ts(c.starts_at) > Date.now() ? c.starts_at : c.ends_at, true) + (ts(c.starts_at) > Date.now() ? '<p class="gv-mut">avant l\'ouverture des votes</p>' : '') : ''}
     <div class="gv-hb">${V.st[0] === 'Ouvert' ? `<a class="gv-btn l" href="#" data-a="gvJump" data-v="gv-cands">${ic('heart')} Voter maintenant</a>` : `<span class="gv-tag">${esc(V.st[0])}</span>`}${gvShowRank(P) ? `<a class="gv-btn o l" href="#/classement/${c.id}">${ic('star')} Voir le classement</a>` : ''}</div>
     <p class="gv-sec">${ic('shield')} Paiement sécurisé · Orange Money · MTN MoMo · Carte bancaire</p></div></section>
-  <div class="gv-wrap"><div class="gv-stats"><div><b>${V.R.length}</b><small>candidat(e)s en compétition</small></div>${gvShowVotes(P) ? `<div><b>${num(V.tot)}</b><small>votes enregistrés</small></div>` : ''}<div><b>${dFmt(c.ends_at)}</b><small>clôture des votes à ${hFmt(c.ends_at)}</small></div><div><b>${+c.price ? money(c.price, c.currency) : 'Gratuit'}</b><small>${+c.price ? 'par vote' : 'vote libre'}</small></div></div></div>
+  <div class="gv-wrap"><div class="gv-stats"><div><b>${V.R.length}</b><small>candidat(e)s en compétition</small></div>${gvShowVotes(P) ? `<div><b>${num(V.tot)}</b><small>votes enregistrés</small></div>` : ''}<div><b>${dFmt(c.ends_at)}</b><small>clôture des votes à ${hFmt(c.ends_at)}</small></div>${(c.page || {}).finale_at || (c.page || {}).finale_place ? `<div><b>${(c.page || {}).finale_at ? dFmt(c.page.finale_at + 'T12:00') : 'Finale'}</b><small>grande finale${(c.page || {}).finale_place ? ' à ' + esc(c.page.finale_place) : ''}</small></div>` : ''}<div><b>${+c.price ? money(c.price, c.currency) : 'Gratuit'}</b><small>${+c.price ? 'par vote' : 'vote libre'}</small></div></div></div>
   ${P.welcome ? `<div class="gv-wrap"><p class="gv-welcome">${esc(P.welcome)}</p></div>` : ''}
   <section class="gv-sec2" id="gv-how"><div class="gv-wrap"><div class="gv-ht"><span class="gv-kick">COMMENT VOTER</span><h2>Trois gestes, une couronne</h2></div>
     <div class="gv-steps">${[['I', 'Choisissez votre candidate', 'Parcourez les profils et ouvrez celui de votre favorite.'], ['II', 'Sélectionnez un pack', 'De 1 à 100 votes : plus vous votez, plus elle progresse au classement.'], ['III', 'Payez en toute sécurité', 'Orange Money, MTN MoMo ou carte bancaire. Vos votes comptent dès la confirmation.']].map(([n, t, s]) => `<div><span class="gv-rn">${n}</span><b>${t}</b><p>${s}</p></div>`).join('')}</div></div></section>
@@ -283,4 +283,4 @@ render = async function () { document.body.classList.toggle('gv-page', /^#\/(vot
 
 Object.assign(EN, { 'Voter maintenant': 'Vote now', 'Voir le classement': 'See ranking', 'Comment voter': 'How to vote', 'Classement': 'Ranking', 'Merci !': 'Thank you!', 'Contribuer': 'Contribute' });
 
-boot();
+// boot() est désormais appelé par modules23.js.
