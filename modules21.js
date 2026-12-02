@@ -96,4 +96,4 @@ F.seating = async (f, form) => {
   catch (e) { const t = form.querySelector('b'); seatErrModal([{ name: t ? t.textContent : 'Catégorie', msg: e.message }]); }
 };
 
-boot();
+// boot() est désormais appelé par modules22.js.
