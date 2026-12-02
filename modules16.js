@@ -24,7 +24,7 @@ Object.assign(ICONS, {
    1. PAGE D'ACCUEIL
    ===================================================================== */
 UI.hs = UI.hs || 'transport';
-const HS_TABS = [['transport', 'bus', 'Transport'], ['events', 'ticket', 'Événements'], ['votes', 'vote', 'Votes'], ['inscriptions', 'form', 'Inscriptions']];
+const HS_TABS = [['transport', 'bus', 'Transport'], ['events', 'ticket', 'Événements'], ['votes', 'vote', 'Votes'], ['cagnottes', 'heart', 'Cagnottes'], ['inscriptions', 'form', 'Inscriptions']];
 const upcomingEvents = () => (DATA ? DATA.events.filter(e => !['Terminé', 'Annulé'].includes(evStatus(e)[0])) : []);
 function featuredEvents() {
   const L = upcomingEvents(), f = DATA && DATA.site && DATA.site.featured_events;
@@ -45,6 +45,7 @@ function hsBody() {
   if (UI.hs === 'events') return `<form class="hs-form hs-ev" data-f="hsEv"><label class="hs-f hs-wide"><small>Événement, artiste, ville…</small><input name="q" value="${esc(UI.q || '')}" placeholder="Ex. concert, Conakry, festival"></label>
     <label class="hs-f"><small>Quand ?</small><select name="when">${[['', 'Toutes les dates'], ['today', "Aujourd'hui"], ['tomorrow', 'Demain'], ['week', 'Cette semaine'], ['weekend', 'Ce week-end'], ['month', 'Ce mois']].map(([v, l]) => `<option value="${v}" ${UI.when === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
     <button class="btn hs-go">${ic('arrow')} Rechercher</button></form>`;
+  if (UI.hs === 'cagnottes') return `<div class="hs-form hs-cta"><div><b>Cagnottes solidaires</b><span class="sm mut">Soutenez un projet, une famille ou une association par paiement mobile.</span></div><a class="btn hs-go" href="#/cagnottes">${ic('heart')} Voir les cagnottes</a></div>`;
   if (UI.hs === 'votes') return `<div class="hs-form hs-cta"><div><b>Concours et votes en ligne</b><span class="sm mut">Soutenez votre candidat préféré en quelques secondes, par paiement mobile.</span></div><a class="btn hs-go" href="#/votes">${ic('vote')} Voir les concours</a></div>`;
   return `<div class="hs-form hs-cta"><div><b>Inscriptions et candidatures</b><span class="sm mut">Castings, concours, formations : inscrivez-vous en ligne, sans papier.</span></div><a class="btn hs-go" href="#/inscriptions">${ic('form')} Voir les inscriptions</a></div>`;
 }
@@ -78,9 +79,17 @@ async function popularTrips() {
 }
 const tripCard = x => `<button type="button" class="hm-trip" data-a="trRoute" data-from="${esc(x.from)}" data-to="${esc(x.to)}"><span class="hm-trip-h"><span class="hm-bi">${ic('bus')}</span>${x.type ? `<span class="hm-tag">${esc(VT[x.type] || x.type)}</span>` : ''}</span><small>${esc(x.from)}</small><b>${ic('arrow')} ${esc(x.to)}</b><span class="hm-trip-f"><span>${x.n ? `<small>dès</small> <b>${fmt(x.min, x.cur)}</b>` : '<small>Voir les départs</small>'}</span><span class="hm-res">Réserver</span></span></button>`;
 
+// Cagnottes ouvertes au public, les plus récentes d'abord (4 maximum).
+async function homePots() {
+  try {
+    const [P, T] = await Promise.all([q(sb.from('pots').select('*').eq('is_public', true).gt('ends_at', new Date().toISOString()).order('created_at', { ascending: false }).limit(12)), rpc2('pot_totals').catch(() => [])]);
+    const tot = Object.fromEntries(T.map(t => [t.pot_id, +t.collected]));
+    return P.filter(x => x.published !== false && !x.suspended && ts(x.starts_at) <= Date.now()).slice(0, 4).map(x => ({ ...x, collected: tot[x.id] || 0 }));
+  } catch (e) { return []; }
+}
 const _home16 = VIEWS[''];
 VIEWS[''] = async p => {
-  const [h, trips] = await Promise.all([_home16(p), popularTrips(), trCities().catch(() => [])]);
+  const [h, trips, , pots] = await Promise.all([_home16(p), popularTrips(), trCities().catch(() => []), homePots()]);
   const S = (DATA && DATA.site) || {}, F = featuredEvents();
   const i = h.indexOf('<section class="sec" id="results-sec">'), results = i >= 0 ? h.slice(i) : '';
   const title = S.home_title ? esc(S.home_title) : 'Vos billets.<br>Vos voyages.<br><span>Votre destination.</span>';
@@ -98,6 +107,8 @@ VIEWS[''] = async p => {
   <section class="sec hm-sec"><div class="wrap"><div class="hm-h hm-h2"><div><span class="hm-kicker">Nos services</span><h2>Tout ce dont vous avez besoin, sur une seule plateforme</h2></div><p class="mut">Un compte, un paiement mobile, et tous vos billets réunis au même endroit.</p></div>
     <div class="hm-svcs">${svc.map(([u, i, t, s, a]) => `<a class="hm-svc" href="${u}" ${a ? `data-a="${a}"` : ''}><span class="hm-bi">${ic(i)}</span><b>${t}</b><span class="sm mut">${s}</span><span class="hm-go">Découvrir ${ic('arrow')}</span></a>`).join('')}</div></div></section>
   ${featuredBlock(F)}
+  ${pots.length ? `<section class="sec hm-sec"><div class="wrap"><div class="hm-h"><div><span class="hm-kicker">Solidarité</span><h2>Cagnottes en cours</h2></div><a class="hm-more" href="#/cagnottes">Toutes les cagnottes ${ic('arrow')}</a></div>
+    <div class="hm-pots">${pots.map(x => `<a class="hm-pot" href="#/cagnotte/${x.id}"><span class="hm-pot-img" style="${safeUrl(x.image_url) ? `background-image:url('${esc(x.image_url)}')` : ''}"></span><span class="hm-pot-b"><small>${esc(x.org_name || '')}</small><b>${esc(x.name)}</b><span class="hm-pot-bar"><i style="width:${Math.min(100, x.collected / x.goal * 100).toFixed(1)}%"></i></span><span class="hm-pot-f"><b>${money(x.collected, x.currency)}</b><small>sur ${money(x.goal, x.currency)}</small></span><span class="btn s">${ic('heart')} Contribuer</span></span></a>`).join('')}</div></div></section>` : ''}
   ${results}
   <section class="sec hm-sec hm-warm"><div class="wrap"><div class="hm-h"><div><span class="hm-kicker">Transport interurbain</span><h2>Trajets populaires</h2></div><a class="hm-more" href="#/transport">Tous les trajets ${ic('arrow')}</a></div>
     <div class="hm-trips">${trips.map(tripCard).join('')}</div></div></section>

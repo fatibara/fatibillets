@@ -170,4 +170,4 @@ const _render23 = render;
 render = async function () { const r = await _render23.apply(this, arguments); const a = $('[data-f="gvcSave"]'), b = $('[data-f="gvcPot"]'); if (a) gvcSum(a); if (b) gvcPotSum(b); return r; };
 document.addEventListener('click', e => { document.querySelectorAll('details.gvc-more[open]').forEach(d => { if (!d.contains(e.target) || e.target.closest('.gvc-more div button, .gvc-more div a')) d.open = false; }); });
 
-boot();
+// boot() est désormais appelé par modules24.js.
