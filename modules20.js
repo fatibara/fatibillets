@@ -135,4 +135,4 @@ VIEWS.e = async p => {
 
 Object.assign(EN, { 'Guichet': 'Box office', 'Guichets et caisses': 'Box offices and cash', 'Infos pratiques': 'Practical info', 'Programme': 'Programme' });
 
-boot();
+// boot() est désormais appelé par modules21.js.
