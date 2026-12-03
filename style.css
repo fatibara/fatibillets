@@ -1547,3 +1547,10 @@ div.chart>i{display:block;flex:1;background:var(--o);border-radius:4px 4px 0 0;m
 .wl-mini{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:14px;color:var(--navy)}.wl-mini>span:nth-child(2){flex:1;display:flex;flex-direction:column}.wl-mini small{color:var(--mut);font-size:.78rem}.wl-mini b{font-size:1.2rem}.wl-mini .btn{pointer-events:none}
 .um-g em.wl-pill{background:var(--green-bg);color:var(--green)}
 @media(max-width:600px){.wl-how{grid-template-columns:1fr}.wl-acts{width:100%}.wl-acts .btn{flex:1}}
+
+/* ---------- v35 : tableau de bord des cagnottes, événements récents ---------- */
+.gp-goalrow{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.gp-goalrow>b{font-family:"Playfair Display",Georgia,serif;font-size:1.8rem;color:var(--gacc)}.gp-goalrow small{color:var(--gink);font-weight:700}.gp-goalrow span{margin-left:auto;color:var(--gmut);font-size:.86rem}.gp-goalrow span b{color:var(--gink)}
+.gp-days{font-family:"Playfair Display",Georgia,serif;font-size:3.2rem;line-height:1;color:var(--gacc)}
+.gp-top .gvo-cd{justify-content:center}
+.gp-msg{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--gline)}.gp-msg:last-child{border-bottom:0}.gp-msg>span:nth-child(2){flex:1;display:flex;flex-direction:column;min-width:0}.gp-msg small{color:var(--gmut);font-size:.74rem}.gp-msg em{font-family:"Playfair Display",Georgia,serif;color:var(--gink);opacity:.85;margin-top:4px}.gp-msg .gv-tag{font-size:.7rem;white-space:nowrap}
+.ev-item.ev-new{border-color:var(--o-200);box-shadow:0 0 0 2px var(--o-100)}

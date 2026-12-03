@@ -134,4 +134,4 @@ A.wDecide = el => askReason((el.dataset.v === 'payee' ? 'Retrait payé — réf�
 
 Object.assign(EN, { 'Mon portefeuille': 'My wallet', 'Recharger': 'Top up', 'Retirer': 'Withdraw', 'Portefeuilles': 'Wallets' });
 
-boot();
+// boot() est désormais appelé par modules26.js.
