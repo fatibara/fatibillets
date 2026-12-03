@@ -1554,3 +1554,25 @@ div.chart>i{display:block;flex:1;background:var(--o);border-radius:4px 4px 0 0;m
 .gp-top .gvo-cd{justify-content:center}
 .gp-msg{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--gline)}.gp-msg:last-child{border-bottom:0}.gp-msg>span:nth-child(2){flex:1;display:flex;flex-direction:column;min-width:0}.gp-msg small{color:var(--gmut);font-size:.74rem}.gp-msg em{font-family:"Playfair Display",Georgia,serif;color:var(--gink);opacity:.85;margin-top:4px}.gp-msg .gv-tag{font-size:.7rem;white-space:nowrap}
 .ev-item.ev-new{border-color:var(--o-200);box-shadow:0 0 0 2px var(--o-100)}
+
+/* ---------- v36 : espace organisateur gala sur téléphone, tout tient dans l'écran ---------- */
+@media(max-width:720px){
+  .gvo .tw{overflow:visible}
+  .gvo-t,.gvo-t tbody{display:block;width:100%}
+  .gvo-t tr:first-child{display:none}
+  .gvo-t tr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:11px 0;border-bottom:1px solid var(--gline)}
+  .gvo-t tr:last-child{border-bottom:0}
+  .gvo-t td{display:block;border:0;padding:0;font-size:.86rem;white-space:normal}
+  .gvo-t td:first-child{flex-basis:100%;color:var(--gmut);font-size:.74rem}
+  .gvo-t td.n{margin-left:auto;text-align:right}
+  .gvo-t td .gvo-st{font-size:.68rem}
+  .gvc-more>div{left:auto;right:0;min-width:200px;max-width:calc(100vw - 40px)}
+  .gvo-h>.row{width:100%;flex-wrap:wrap}.gvo-h>.row .gv-btn{flex:1 1 auto}
+  .gvo-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 4px}.gvo-chips::-webkit-scrollbar{display:none}.gvo-chips a{flex:none}
+  .gvo-k>div{padding:12px}.gvo-k b{font-size:1.15rem;word-break:break-word}.gvo-ki{width:28px;height:28px;top:10px;right:10px}
+  .gp-goalrow>b{font-size:1.4rem}.gp-goalrow span{margin-left:0;flex-basis:100%}
+  .gvo-ch{height:140px;gap:3px}
+  .gvo-link span{font-size:.74rem}
+  .gvo-c{padding:12px 14px}
+}
+@media(max-width:720px){.gvo-chips{margin:0 -14px;padding:0 14px 4px;max-width:calc(100% + 28px)}.gvo{overflow-x:clip}}
