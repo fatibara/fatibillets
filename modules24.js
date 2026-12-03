@@ -234,4 +234,4 @@ F.apPage = async (f, form) => {
   toast('Page de l\'appel enregistrée.'); await render();
 };
 
-boot();
+// boot() est désormais appelé par modules25.js.
