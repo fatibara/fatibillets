@@ -110,4 +110,4 @@ Object.assign(I, {
 });
 document.addEventListener('change', e => { const el = e.target; if (el.dataset && el.dataset.ch === 'gpShow' && UI.gpP) { UI.gpP.p = { ...UI.gpP.p, show: { ...UI.gpP.p.show, [el.dataset.k]: el.checked } }; render(); } });
 
-boot();
+// boot() est désormais appelé par modules27.js.
