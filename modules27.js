@@ -39,4 +39,4 @@ rpc = (function (orig) {
   };
 })(rpc);
 
-boot();
+// boot() est désormais appelé par modules28.js.
