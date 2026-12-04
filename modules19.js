@@ -77,7 +77,7 @@ async function ebPage(k, o, i, n, orgPhone) {
     <div class="eb-cols"><div><h3>Informations importantes</h3><ul class="eb-ul">${ACCESS_RULES(ev).map(r => `<li>${esc(r)}</li>`).join('')}</ul></div>
       <div><h3>Accès</h3><div class="eb-map">${ic('pin')} ${esc([o.event.venue, o.event.city, ev && ev.country].filter(Boolean).join(', ') || 'Lieu communiqué par l\'organisateur')}</div>${[PR(ev).access, PR(ev).parking ? 'Parking : ' + PR(ev).parking : '', PR(ev).pmr ? 'Personnes à mobilité réduite : ' + PR(ev).pmr : ''].filter(Boolean).map(x => `<p class="sm" style="margin:6px 0 0">${esc(x)}</p>`).join('')}<p class="sm mut">Itinéraire : ouvrez « Itinéraire » sur votre billet dans l'application.</p></div></div>
     ${(PR(ev).program || []).length ? `<h3 class="eb-ph">Programme</h3><div class="eb-prog">${PR(ev).program.map(x => `<div><b>${esc(x.time)}</b><span>${esc(x.label)}</span></div>`).join('')}</div>` : ''}
-    <footer class="eb-f"><span>Organisateur : ${esc(o.event.org_name || '—')}${orgPhone ? ' · ' + esc(orgPhone) : ''}</span><span>${supportLine() ? 'Assistance FatiBillets : ' + supportLine() : 'Assistance : fatibillets.vercel.app/#/aide'}</span></footer>
+    <footer class="eb-f"><span>Organisateur : ${esc(o.event.org_name || '—')}${orgPhone ? ' · ' + esc(orgPhone) : ''}</span><span>${supportLine() ? 'Assistance FatiBillets : ' + supportLine() : 'Assistance : fatibillet.com/#/aide'}</span></footer>
   </section>`;
 }
 async function tkPdf(orderId, code) {

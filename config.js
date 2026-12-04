@@ -15,7 +15,7 @@
     lengopay: true,
   };
   // Adresses qui utilisent la PRODUCTION. Toute autre adresse (ordinateur local, site de test) utilise le projet de TEST.
-  const PRODUCTION_HOSTS = ['fatibillets.vercel.app'];
+  const PRODUCTION_HOSTS = ['fatibillet.com', 'www.fatibillet.com', 'fatibillets.vercel.app'];
 
   const onProd = PRODUCTION_HOSTS.includes(location.hostname) || !TEST.url;
   window.FB_CONFIG = Object.assign({ env: onProd ? 'production' : 'test' }, onProd ? PRODUCTION : TEST);

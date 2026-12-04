@@ -58,7 +58,7 @@ function heroVisual(F) {
   const first = L[0];
   return `<div class="hm-vis"><div class="hm-frame">${slides}</div>
     <div class="hm-badge hm-pay"><span class="hm-bi">${ic('shield')}</span><span><small>Paiement sécurisé</small><b>Orange Money · MTN</b></span></div>
-    <div class="hm-badge hm-tk"><span class="hm-qr" aria-hidden="true">${qrSvg('https://fatibillets.vercel.app')}</span><span class="hm-tk-m"><small class="hm-ok">${ic('check')} Billet confirmé</small><b id="hmName">${esc(first ? first.name : 'Votre billet QR')}</b><small id="hmWhen">${esc(first ? dFmt(nextDate(first)) + ' · ' + (first.city || '') : 'En quelques secondes')}</small></span></div>
+    <div class="hm-badge hm-tk"><span class="hm-qr" aria-hidden="true">${qrSvg('https://fatibillet.com')}</span><span class="hm-tk-m"><small class="hm-ok">${ic('check')} Billet confirmé</small><b id="hmName">${esc(first ? first.name : 'Votre billet QR')}</b><small id="hmWhen">${esc(first ? dFmt(nextDate(first)) + ' · ' + (first.city || '') : 'En quelques secondes')}</small></span></div>
     <div class="hm-badge hm-tk-m2"><span class="hm-bi">${ic('ticket')}</span><span><small>En quelques secondes</small><b>Billet QR instantané</b></span></div>
     ${L.length > 1 ? `<div class="hm-dots">${L.map((_, i) => `<button type="button" class="${i ? '' : 'on'}" data-hmdot="${i}" aria-label="Image ${i + 1}"></button>`).join('')}</div>` : ''}</div>`;
 }
