@@ -92,4 +92,4 @@ A.vs32 = el => {
   vs32Animate();
 };
 
-boot();
+// boot() est désormais appelé par modules33.js.
