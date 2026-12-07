@@ -149,8 +149,10 @@ async function vHome() {
 }
 function results() {
   if (!DATA) return '';
-  const done = ev => evStatus(ev)[0] === 'Terminé' ? 1 : 0;
-  const l = DATA.events.filter(e => (!UI.cat || e.category === UI.cat) && inWhen(e, UI.when) && matchQ(e, UI.q)).sort((a, b) => done(a) - done(b) || (UI.sort === 'price' ? minPrice(a) - minPrice(b) : a.dates[0].start - b.dates[0].start));
+  // Date croissante : prochaine date à venir d'abord ; terminés et annulés en fin de liste (le plus récent d'abord).
+  const done = ev => ['Terminé', 'Annulé'].includes(evStatus(ev)[0]) ? 1 : 0, now = Date.now();
+  const nx = ev => { const d = ev.dates.find(x => (x.end || x.start) >= now); return d ? d.start : ev.dates[0].start; }, last = ev => ev.dates[ev.dates.length - 1].start;
+  const l = DATA.events.filter(e => (!UI.cat || e.category === UI.cat) && inWhen(e, UI.when) && matchQ(e, UI.q)).sort((a, b) => done(a) - done(b) || (UI.sort === 'price' ? minPrice(a) - minPrice(b) : done(a) ? last(b) - last(a) : nx(a) - nx(b)));
   if (!DATA.events.length) return `<div class="empty"><b>Aucun événement n'est encore publié.</b><br>Revenez bientôt, ou créez un compte organisateur pour publier le vôtre.</div>`;
   return l.length ? `<p class="sm mut">${l.length} événement${l.length > 1 ? 's' : ''}</p><div class="grid">${l.map(evCard).join('')}</div>` : `<div class="empty"><b>Aucun événement ne correspond.</b><br>Essayez un autre mot-clé, une autre date ou retirez un filtre.</div>`;
 }

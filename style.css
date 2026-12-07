@@ -1,4 +1,4 @@
-﻿:root{
+:root{
   --o:#F26A0F; --o-d:#C9500A; --o-dd:#8A3606; --o-l:#FF9A3D; --o-50:#FFF5EB; --o-100:#FFE6CF; --o-200:#FFD0A3;
   --ink:#22150D; --mut:#7B685B; --bg:#FFFBF7; --card:#fff; --line:#F1E3D6;
   --green:#178A4E; --green-bg:#E6F6EC; --red:#D12C1F; --red-bg:#FDEBE9; --blue:#2463EB; --blue-bg:#E8EFFE; --gray:#6B6661; --gray-bg:#EFECE9;
@@ -1648,3 +1648,90 @@ div.chart>i{display:block;flex:1;background:var(--o);border-radius:4px 4px 0 0;m
   .bt28-log>div{grid-template-columns:1fr;gap:2px}
   .help28{grid-template-columns:1fr}
 }
+
+/* ---------- v39 : bouton Retour, nouveaux modèles de billets ---------- */
+.bk29{flex:none;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px 0 10px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink,#22150D);font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;box-shadow:0 2px 8px -4px rgba(90,40,0,.25)}
+.bk29:hover{border-color:var(--o);color:var(--o)}
+.bk29 svg{width:20px;height:20px;flex:none}
+.bk29[hidden]{display:none}
+@media(max-width:720px){
+  .bk29{width:38px;height:38px;padding:0;justify-content:center}
+  .bk29 span{display:none}
+  .top-in.bk29-on{gap:8px}
+  .top-in.bk29-on .logo-img{max-width:118px;height:34px}
+}
+@media(max-width:380px){.top-in.bk29-on .logo-img{max-width:96px;height:30px}}
+@media print{.bk29{display:none!important}}
+
+.tk29{position:relative;display:flex;flex:none;box-sizing:border-box;overflow:hidden;background:var(--bg);color:var(--fg);font-family:"Segoe UI",system-ui,sans-serif;line-height:1.15;border:.25mm solid rgba(0,0,0,.2);border-radius:2.5mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tk29 *{box-sizing:border-box}
+.tk29 svg{shape-rendering:crispEdges}
+.tk29-qr{background:#fff;padding:1mm;border-radius:1mm;flex:none}
+.tk29-qr svg{width:100%;height:100%;display:block}
+.tk29-k{font-size:.6em;letter-spacing:.14em;text-transform:uppercase;font-weight:700;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk29-t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:800;line-height:1.04;color:var(--ac);letter-spacing:-.01em}
+.tk29-sub{font-size:.85em;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk29-g{display:grid;gap:1mm 2.5mm;padding:1.4mm 0;border-top:.2mm solid currentColor;border-bottom:.2mm solid currentColor;border-color:rgba(127,127,127,.35)}
+.tk29-g small{display:block;font-size:.56em;letter-spacing:.12em;text-transform:uppercase;font-weight:700;opacity:.6}
+.tk29-g b{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk29-foot{display:flex;align-items:center;gap:2mm;min-width:0}
+.tk29-pill{display:inline-block;max-width:100%;background:var(--ac);color:var(--onac);font-weight:800;font-size:.85em;border-radius:9mm;padding:.5mm 2.2mm;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+.tk29-who{flex:1;min-width:0;font-size:.85em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk29-price{flex:none;font-size:1.15em;font-weight:800;margin-left:auto}
+.tk29-code{font-family:Consolas,"Courier New",monospace;font-size:.78em;font-weight:700;letter-spacing:.04em;word-break:break-all;text-align:center}
+.tk29-br{font-size:.52em;letter-spacing:.1em;text-transform:uppercase;opacity:.55;font-weight:700}
+/* ligne de découpe verticale avec encoches */
+.tk29-cut{position:relative;flex:none;width:0;border-left:.35mm dashed rgba(127,127,127,.7);margin:0 .2mm}
+.tk29-cut::before,.tk29-cut::after{content:"";position:absolute;left:-2.2mm;width:4.4mm;height:4.4mm;border-radius:50%;background:#fff;border:.25mm solid rgba(0,0,0,.2)}
+.tk29-cut::before{top:-2.5mm}.tk29-cut::after{bottom:-2.5mm}
+.tk29-hcut{position:relative;flex:none;height:0;border-top:.35mm dashed rgba(127,127,127,.7);margin:0 3mm}
+.tk29-hcut::before,.tk29-hcut::after{content:"";position:absolute;top:-2.2mm;width:4.4mm;height:4.4mm;border-radius:50%;background:#fff;border:.25mm solid rgba(0,0,0,.2)}
+.tk29-hcut::before{left:-5.5mm}.tk29-hcut::after{right:-5.5mm}
+/* classique et souche */
+.tk29-side{flex:none;height:100%;background-size:cover;background-position:center;background-color:var(--ac)}
+.tk29-band{flex:none;width:7mm;height:100%;background:var(--ac);color:var(--onac);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tk29-band span{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:800;font-size:.8em;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
+.tk29-main{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:1.2mm;padding:3.5mm 4mm}
+.tk29-qc{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2mm;padding:2.5mm 2mm}
+.tk29-st{flex:none;width:34mm;display:flex;flex-direction:column;justify-content:center;gap:1.2mm;padding:3mm;font-size:.85em;background:rgba(127,127,127,.08)}
+.tk29-st-t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.1}
+.tk29-st .tk29-code{text-align:left}
+/* bracelet */
+.tk29-bd{align-items:stretch;border-radius:1.5mm}
+.tk29-bd-tier{flex:none;width:32mm;background:var(--fg);color:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 2mm;text-align:center;line-height:1}
+.tk29-bd-tier b{font-size:1.6em;font-weight:900;text-transform:uppercase;letter-spacing:.04em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tk29-bd-tier i{font-style:normal;font-size:.9em;letter-spacing:.2em}
+.tk29-bd-main{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:.5mm;padding:0 3mm}
+.tk29-bd-main>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk29-bd-t{font-size:1.35em;font-weight:800;color:var(--ac)}
+.tk29-bd-c{font-family:Consolas,"Courier New",monospace;font-size:.85em}
+.tk29-bd .tk29-qr{align-self:center;margin-right:2mm}
+.tk29-bd-tab{flex:none;width:36mm;border-left:.35mm dashed currentColor;background:repeating-linear-gradient(135deg,rgba(255,255,255,.18) 0 2mm,rgba(0,0,0,.08) 2mm 4mm);display:flex;align-items:center;justify-content:center}
+.tk29-bd-tab span{font-size:.7em;letter-spacing:.14em;text-transform:uppercase;font-weight:700;opacity:.75}
+/* badge */
+.tk29-bg{flex-direction:column;align-items:center;text-align:center;gap:1.4mm;padding-bottom:2.5mm;border-radius:3mm}
+.tk29-bg-h{align-self:stretch;background:var(--ac);color:var(--onac);padding:7mm 3mm 3mm;display:flex;flex-direction:column;align-items:center;gap:1mm;position:relative}
+.tk29-bg-h .tk29-t{font-size:1.45em}
+.tk29-bg-h span{font-size:.8em;font-weight:600;opacity:.9}
+.tk29-slot{position:absolute;top:2.2mm;left:50%;width:12mm;height:2.6mm;margin-left:-6mm;border-radius:2mm;background:#fff;border:.25mm solid rgba(0,0,0,.25)}
+.tk29-bg-img{width:15mm;height:15mm;border-radius:50%;background-size:cover;background-position:center;border:.6mm solid #fff;margin-top:-6mm;box-shadow:0 0 0 .25mm rgba(0,0,0,.15)}
+.tk29-bg-tier{font-size:1.75em;font-weight:900;text-transform:uppercase;color:var(--ac);letter-spacing:.04em;line-height:1;max-width:92%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tk29-bg-who{font-size:1.05em;max-width:92%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tk29-bg .tk29-qr{margin-top:auto}
+/* cinéma */
+.tk29-cn{align-items:stretch}
+.tk29-cn-m{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:1mm;padding:3mm 3.5mm}
+.tk29-cn-h{align-self:flex-start;background:var(--ac);color:var(--onac);font-weight:800;font-size:.75em;letter-spacing:.12em;padding:.6mm 2mm;border-radius:1mm;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tk29-cn-d{display:flex;gap:2.5mm;font-size:1.25em;font-weight:800}
+.tk29-cn-d b:last-child{color:var(--ac)}
+.tk29-cn-s{font-weight:700}
+/* vertical */
+.tk29-vt{flex-direction:column}
+.tk29-vt-h{background:var(--ac);color:var(--onac);padding:4mm;display:flex;flex-direction:column;gap:1mm;position:relative;overflow:hidden}
+.tk29-vt-h>*{position:relative}
+.tk29-vt-img{position:absolute!important;inset:0;background-size:cover;background-position:center;opacity:.28}
+.tk29-vt-h .tk29-k{opacity:.85}
+.tk29-vt-h span{font-size:.85em;opacity:.9}
+.tk29-vt-b{display:flex;flex-direction:column;gap:2mm;padding:3mm 4mm}
+.tk29-vt .tk29-g{grid-template-columns:1fr 1fr!important}.tk29-vt .tk29-g b{white-space:normal}
+.tk29-vt-q{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2mm;padding:2.5mm}

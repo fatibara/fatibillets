@@ -148,4 +148,4 @@ ADMIN_R.contenus = async (...args) => {
   return h;
 };
 
-boot();
+// boot() est désormais appelé par modules29.js.
