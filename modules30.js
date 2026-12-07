@@ -79,4 +79,4 @@ VIEWS.org = async p => {
 };
 if (typeof EN === 'object') Object.assign(EN, { 'L\'essentiel': 'Essentials', 'Date et heure': 'Date and time', 'Présentation': 'Presentation', 'Position sur la carte': 'Location on the map' });
 
-boot();
+// boot() est désormais appelé par modules31.js.

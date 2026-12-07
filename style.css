@@ -1741,3 +1741,22 @@ div.chart>i{display:block;flex:1;background:var(--o);border-radius:4px 4px 0 0;m
 .ne30-l{font-weight:750;font-size:.92rem;color:var(--o-d,#B84E06)}
 .ne30-g .f{margin:0}
 @media(max-width:720px){.ne30-g{padding:12px}}
+
+/* ---------- v41 : scanner ACCEPTÉ / REFUSÉ ---------- */
+.sc31{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;color:#fff;text-align:center;cursor:pointer;animation:sc31in .18s ease-out}
+.sc31[hidden]{display:none}
+.sc31.ok{background:#15803D}
+.sc31.ko{background:#C62828}
+.sc31-in{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:640px}
+.sc31-ic{width:clamp(110px,30vw,170px);height:clamp(110px,30vw,170px);border-radius:50%;background:rgba(255,255,255,.18);border:5px solid #fff;display:flex;align-items:center;justify-content:center}
+.sc31-ic svg{width:66%;height:66%}
+.sc31-v{font-size:clamp(3rem,15vw,7rem);font-weight:900;letter-spacing:.04em;line-height:1}
+.sc31-r{font-size:clamp(1.05rem,4.4vw,1.6rem);font-weight:800;background:rgba(0,0,0,.18);border-radius:12px;padding:8px 16px}
+.sc31-l{display:flex;flex-direction:column;gap:4px;font-size:clamp(.95rem,3.8vw,1.2rem);font-weight:600;opacity:.95}
+.sc31 small{margin-top:10px;font-size:.85rem;opacity:.8}
+@keyframes sc31in{from{transform:scale(1.04)}to{transform:none}}
+.sc31-tag{font-size:clamp(2rem,9vw,3.2rem);font-weight:900;letter-spacing:.05em;line-height:1.05;margin-bottom:8px}
+.ct-res .sc31-tag{text-align:center;padding:10px;border-radius:10px;color:#fff;margin:-4px -4px 12px}
+.ct-res.ok .sc31-tag{background:var(--green)}
+.ct-res.ko .sc31-tag{background:var(--red)}
+@media print{.sc31{display:none!important}}
