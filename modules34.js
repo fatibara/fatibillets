@@ -88,4 +88,4 @@ VIEWS.guichet = async p => {
   return h.replace('<div class="g-cash">', box + '<div class="g-cash">');
 };
 
-boot();
+// boot() est désormais appelé par modules35.js.
