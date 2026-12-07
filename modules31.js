@@ -58,4 +58,4 @@ if (typeof ctShow === 'function') {
   };
 }
 
-boot();
+// boot() est désormais appelé par modules32.js.

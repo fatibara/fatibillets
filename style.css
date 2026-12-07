@@ -1760,3 +1760,53 @@ div.chart>i{display:block;flex:1;background:var(--o);border-radius:4px 4px 0 0;m
 .ct-res.ok .sc31-tag{background:var(--green)}
 .ct-res.ko .sc31-tag{background:var(--red)}
 @media print{.sc31{display:none!important}}
+
+/* ---------- v42 : statistiques publiques des concours ---------- */
+.vs32{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.vs32-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.vs32-sum>div{background:var(--gcard);border:1px solid var(--gline);border-radius:16px;padding:14px;text-align:center;min-width:0}
+.vs32-sum b{display:block;font-family:"Playfair Display",Georgia,serif;color:var(--gacc);font-size:1.35rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vs32-sum small{color:var(--gmut);font-size:.78rem}
+.vs32-tabs{display:flex;justify-content:center;gap:6px}
+.vs32-tabs button{background:transparent;color:var(--gink);border:1.5px solid var(--gline);border-radius:999px;padding:8px 18px;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer}
+.vs32-tabs button.on{background:var(--gacc);border-color:var(--gacc);color:#141A33}
+.vs32-list{display:flex;flex-direction:column;gap:8px}
+.vs32-row{display:flex;align-items:center;gap:12px;background:var(--gcard);border:1px solid var(--gline);border-radius:14px;padding:10px 14px;will-change:transform}
+.vs32-row.top{border-color:color-mix(in srgb,var(--gacc) 55%,transparent)}
+.vs32-rk{flex:none;width:26px;text-align:center;font-style:normal;font-family:"Playfair Display",Georgia,serif;color:var(--gmut);font-size:1.1rem}
+.vs32-row.top .vs32-rk{color:var(--gacc);font-weight:700}
+.vs32-av{position:relative;flex:none;width:42px;height:42px;border-radius:50%;overflow:hidden;background:var(--gcard2);display:grid;place-items:center;border:1px solid var(--gline)}
+.vs32-av img{width:100%;height:100%;object-fit:cover}
+.vs32-av .gv-ini{font-size:.8rem;color:var(--gacc)}
+.vs32-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.vs32-nm{display:flex;align-items:baseline;gap:8px;min-width:0}
+.vs32-nm b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vs32-nm small{flex:none;color:var(--gmut);font-size:.75rem}
+.vs32-tr{height:10px;border-radius:9px;background:var(--gline);overflow:hidden}
+.vs32-fill{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,color-mix(in srgb,var(--gacc) 70%,#fff),var(--gacc));transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.vs32-val{flex:none;text-align:right;min-width:70px}
+.vs32-val b{display:block;font-size:1.05rem}
+.vs32-val small{color:var(--gmut);font-size:.75rem}
+.vs32-dw{display:flex;align-items:center;justify-content:center;gap:32px;flex-wrap:wrap}
+.vs32-donut{position:relative;width:240px;height:240px;flex:none}
+.vs32-donut svg{width:100%;height:100%}
+.vs32-arc{transition:stroke-dasharray 1.1s cubic-bezier(.2,.8,.2,1)}
+.vs32-dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.vs32-dc b{font-family:"Playfair Display",Georgia,serif;color:var(--gacc);font-size:1.6rem}
+.vs32-dc small{color:var(--gmut);font-size:.8rem}
+.vs32-leg{display:flex;flex-direction:column;gap:8px;min-width:220px;max-width:100%}
+.vs32-leg div{display:flex;align-items:center;gap:10px;font-size:.92rem}
+.vs32-leg i{width:12px;height:12px;border-radius:4px;flex:none}
+.vs32-leg span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vs32-live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#E0475E;margin-right:4px;vertical-align:1px;animation:vs32p 1.6s ease-in-out infinite}
+@keyframes vs32p{50%{opacity:.25}}
+@media(max-width:720px){
+  .vs32-sum{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .vs32-sum b{font-size:1.15rem}
+  .vs32-row{gap:9px;padding:9px 10px}
+  .vs32-av{width:36px;height:36px}
+  .vs32-rk{width:20px;font-size:.95rem}
+  .vs32-val{min-width:58px}
+  .vs32-donut{width:200px;height:200px}
+  .vs32-leg{min-width:0;width:100%}
+}
