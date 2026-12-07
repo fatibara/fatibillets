@@ -144,4 +144,4 @@ F.av36DoDone = async (f, form) => {
   $('#dlg').close(); toast('Remboursement enregistré.'); await render();
 };
 
-boot();
+// boot() est désormais appelé par modules37.js.
