@@ -1735,3 +1735,9 @@ div.chart>i{display:block;flex:1;background:var(--o);border-radius:4px 4px 0 0;m
 .tk29-vt-b{display:flex;flex-direction:column;gap:2mm;padding:3mm 4mm}
 .tk29-vt .tk29-g{grid-template-columns:1fr 1fr!important}.tk29-vt .tk29-g b{white-space:normal}
 .tk29-vt-q{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2mm;padding:2.5mm}
+
+/* ---------- v40 : formulaire « Créer un événement », l'essentiel en haut ---------- */
+.ne30-g{gap:10px;padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(242,106,15,.035)}
+.ne30-l{font-weight:750;font-size:.92rem;color:var(--o-d,#B84E06)}
+.ne30-g .f{margin:0}
+@media(max-width:720px){.ne30-g{padding:12px}}

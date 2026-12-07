@@ -161,4 +161,4 @@ ticketHTML = function (k, d, ev) {
   } catch (e) { return _ticketHTML29(k, d, ev); }
 };
 
-boot();
+// boot() est désormais appelé par modules30.js.
