@@ -130,4 +130,4 @@ A.pdPrint = async function (el) {
 };
 $('#dlg').addEventListener('close', () => { const d = $('#dlg'); if (!d.open) d.classList.remove('pd35-dlg'); });
 
-boot();
+// boot() est désormais appelé par modules36.js.
