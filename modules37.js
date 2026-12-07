@@ -61,4 +61,4 @@ rpc = async function (name, args) {
   return _rpc37.call(this, name, args);
 };
 
-boot();
+// boot() est désormais appelé par modules38.js.
