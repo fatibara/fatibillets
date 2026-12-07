@@ -1810,3 +1810,33 @@ div.chart>i{display:block;flex:1;background:var(--o);border-radius:4px 4px 0 0;m
   .vs32-donut{width:200px;height:200px}
   .vs32-leg{min-width:0;width:100%}
 }
+
+/* v43 — lot 44 : guichets et vendeurs (ct34) */
+.ct34-cols{align-items:start}
+.ct34-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:12px;min-width:0}
+.ct34-cols>*{min-width:0}
+.ct34-c{min-width:0;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--card,#fff)}
+.ct34-c.ct34-off{opacity:.72;background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(0,0,0,.025) 10px 20px)}
+.ct34-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.ct34-h b{font-size:1.05em}
+.ct34-k{text-align:right;white-space:nowrap}
+.ct34-k b{display:block;font-size:1.05em}
+.ct34-k small{color:var(--mut);font-size:.78em}
+.ct34-s{display:flex;flex-wrap:wrap;gap:6px}
+.ct34-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 6px 5px 10px;border-radius:999px;background:var(--soft,#f2f4f7);font-size:.88em}
+.ct34-chip.ct34-off{opacity:.6}
+.ct34-chip .ic{width:15px;height:15px}
+.ct34-chip span{display:flex;flex-direction:column;line-height:1.15}
+.ct34-chip small{color:var(--mut);font-size:.78em}
+.ct34-chip button{border:0;background:transparent;cursor:pointer;width:26px;height:26px;border-radius:50%;color:var(--mut);font-size:13px}
+.ct34-chip button:hover{background:rgba(220,38,38,.12);color:var(--red,#dc2626)}
+.ct34-a{display:flex;gap:6px;align-items:center;margin:0}
+.ct34-a select{flex:1;width:0;min-width:0;padding:8px;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;font:inherit;font-size:.9em}
+.ct34-me{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--soft,#f2f4f7)}
+.ct34-me .ic{width:26px;height:26px}
+.ct34-me div{display:flex;flex-direction:column;line-height:1.2}
+.ct34-me small{color:var(--mut);font-size:.78em}
+.ct34-me span{font-size:.85em;color:var(--mut)}
+.ct34-me em{font-style:normal;font-weight:600;color:var(--red,#dc2626);flex-basis:100%}
+.ct34-me.ct34-off{border-color:var(--red,#dc2626)}
+@media (max-width:640px){.ct34-g{grid-template-columns:minmax(0,1fr)}.ct34-h{flex-direction:column}.ct34-k{text-align:left}}

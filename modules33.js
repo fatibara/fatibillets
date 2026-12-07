@@ -60,4 +60,4 @@ VIEWS.colis = async p => {
   return code && !UI.parcel ? h.replace(/(<input name="code"[^>]*value=")(")/, `$1${esc(code)}$2`) : h;
 };
 
-boot();
+// boot() est désormais appelé par modules34.js.
