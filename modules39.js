@@ -99,4 +99,4 @@ try { citiesLoad(); trCities(); } catch (e) { /* préchargement facultatif */ }
 
 if (typeof EN === 'object') Object.assign(EN, { 'Optimiser les images': 'Optimize images', 'Chargement de FatiBillets…': 'Loading FatiBillets…' });
 
-boot();
+// boot() est désormais appelé par modules40.js.
