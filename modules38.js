@@ -49,4 +49,4 @@ ADMIN_R.creer = async () => {
 };
 if (typeof EN === 'object') Object.assign(EN, { 'Activités FATIGLOBAL': 'FATIGLOBAL activities', 'Retour à la Direction': 'Back to management', 'Créer votes, cagnottes, inscriptions': 'Create votes, pots, registrations' });
 
-boot();
+// boot() est désormais appelé par modules39.js.

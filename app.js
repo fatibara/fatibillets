@@ -62,22 +62,25 @@ const ic = n => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="current
 /* ---------- données ---------- */
 async function loadData(force) {
   if (DATA && !force && Date.now() - DATA.at < 30000) return DATA;
-  const [ev, av, cats] = await Promise.all([
+  // Toutes les lectures partent en même temps (avant : 4 allers-retours l'un après l'autre).
+  const [ev, av, cats, co, cu, st, ss] = await Promise.all([
     sb.from('events').select('*, event_dates!event_dates_event_id_fkey(*, tiers!tiers_date_id_fkey(*))'),
-    sb.rpc('availability'), sb.from('categories').select('*').order('position')]);
+    sb.rpc('availability'), sb.from('categories').select('*').order('position'),
+    sb.from('countries').select('*').order('name'), sb.from('currencies').select('*').order('code'),
+    sb.from('settings').select('key, value'), sb.from('site_settings').select('key,value')]);
   for (const r of [ev, av, cats]) if (r.error) throw new Error(r.error.message);
   // Pays et devises : facultatifs tant que la base v2 n'est pas installée.
-  const [co, cu] = await Promise.all([sb.from('countries').select('*').order('name'), sb.from('currencies').select('*').order('code')]);
   const countries = co.error || !co.data.length ? [{ code: 'GN', name: 'Guinée', currency: 'GNF', active: true }] : co.data;
   const currencies = cu.error || !cu.data.length ? [{ code: 'GNF', name: 'Franc guinéen', active: true }] : cu.data;
   // Paramètres de la Direction (facultatifs tant que la base v3 n'est pas installée).
-  const st = await sb.from('settings').select('key, value');
   const SET = Object.fromEntries((st.error ? [] : st.data).map(x => [x.key, x.value]));
   RATE = typeof SET.commission_tickets_online === 'number' ? SET.commission_tickets_online : typeof SET.commission_rate === 'number' ? SET.commission_rate : null;
   const A = Object.fromEntries(av.data.map(a => [a.tier_id, a.available]));
   const events = ev.data.map(e => ({ ...e, colors: [e.color1, e.color2], keywords: e.keywords || [], artists: e.artists || [],
     dates: (e.event_dates || []).map(d => ({ id: d.id, start: ts(d.starts_at), end: ts(d.ends_at), tiers: (d.tiers || []).sort((a, b) => a.position - b.position).map(t => { const now = Date.now(), s = t.sales_start && ts(t.sales_start), en = t.sales_end && ts(t.sales_end); return { ...t, base_price: +t.price, price: t.promo_price != null && +t.promo_price < +t.price ? +t.promo_price : +t.price, avail: A[t.id] ?? 0, onsale: !(s && now < s) && !(en && now > en), note: s && now < s ? 'Vente à partir du ' + dFmt(s) + ' à ' + hFmt(s) : en && now > en ? 'Vente terminée pour cette catégorie' : '' }; }) })).sort((a, b) => a.start - b.start) })).filter(e => e.dates.length);
-  return DATA = { at: Date.now(), events, cats: cats.data, countries, currencies, settings: SET };
+  // Réglages du site (pied de page, maintenance…) : lus dans le même envoi, repris par modules4.js.
+  const site = ss.error ? null : Object.fromEntries(ss.data.map(x => [x.key, x.value]));
+  return DATA = { at: Date.now(), events, cats: cats.data, countries, currencies, settings: SET, ...(site ? { site } : {}) };
 }
 async function loadMe() {
   const { data: { session } } = await sb.auth.getSession();

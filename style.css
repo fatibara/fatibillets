@@ -1973,3 +1973,7 @@ div.chart>i{display:block;flex:1;background:var(--o);border-radius:4px 4px 0 0;m
 .ac48-c .btn{align-self:flex-start}
 .ac48-i{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--o-l,#FFF1E6);color:var(--o-d,#C2410C)}
 .ac48-i svg{width:22px;height:22px}
+
+/* Lot 49 — écran de chargement initial */
+.boot-load{min-height:50vh;display:grid;place-content:center;gap:14px;text-align:center;color:var(--mut,#6b7280);font-size:15px}
+.boot-load p{margin:0}

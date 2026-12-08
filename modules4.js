@@ -9,7 +9,7 @@ Object.assign(TAB_PERM, { stats: 'evenements', blog: 'contenus' });
 const _loadData4 = loadData;
 loadData = async function (force) {
   const D = await _loadData4(force);
-  if (!D.site || force) { const r = await sb.from('site_settings').select('key,value'); D.site = Object.fromEntries((r.error ? [] : r.data).map(x => [x.key, x.value])); }
+  if (!D.site) { const r = await sb.from('site_settings').select('key,value'); D.site = Object.fromEntries((r.error ? [] : r.data).map(x => [x.key, x.value])); }
   return D;
 };
 function footSync() {
