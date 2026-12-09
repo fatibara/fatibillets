@@ -118,4 +118,4 @@ async function vs40Refresh() {
 }
 setInterval(vs40Refresh, 30000);
 
-boot();
+// boot() est désormais appelé par modules41.js.
