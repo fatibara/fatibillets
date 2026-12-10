@@ -146,4 +146,4 @@ ORG_R.finances = async (...args) => {
   } catch (e) { return h; }
 };
 
-boot();
+// boot() est désormais appelé par modules43.js.

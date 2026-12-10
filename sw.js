@@ -3,7 +3,7 @@
 // pour une même version, et chaque mise en ligne change le numéro. Chargement quasi instantané dès la 2e visite.
 // Tout le reste (page d'accueil, images du site) : le réseau d'abord, la copie seulement si Internet est coupé.
 // Seuls les fichiers du site sont gardés : jamais les données Supabase ni les paiements.
-const CACHE = 'fatibillets-v55';
+const CACHE = 'fatibillets-v56';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html', './logo.png', './icon-192.png']).catch(() => {}))); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(K => Promise.all(K.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 const keep = (r, res) => { if (res.ok && res.type === 'basic') { const copy = res.clone(); caches.open(CACHE).then(c => c.put(r, copy)); } return res; };
