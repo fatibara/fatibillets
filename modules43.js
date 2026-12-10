@@ -68,4 +68,4 @@ VIEWS.transporteur = async p => {
   } catch (e) { return h; }
 };
 
-boot();
+// boot() est désormais appelé par modules44.js.
