@@ -2030,3 +2030,34 @@ div.chart>i{display:block;flex:1;background:var(--o);border-radius:4px 4px 0 0;m
 }
 .vs40-chip.all.on{background:var(--gacc);border-color:var(--gacc);color:#141A33}.vs40-chip.on:not(.all){box-shadow:0 0 0 3px color-mix(in srgb,var(--gacc) 22%,transparent)}
 @media(max-width:480px){.vs40-ph{display:none}.vs40-t p{-webkit-line-clamp:3}}
+
+/* lot 53 : section Commissions de l'accueil + promos */
+.cm42-h{text-align:center;max-width:720px;margin:0 auto 34px}
+.cm42-h h2{font-size:clamp(1.6rem,3.4vw,2.4rem);line-height:1.15;margin:6px 0 10px}
+.cm42-h p{margin:0}
+.cm42-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:stretch}
+.cm42-c{position:relative;display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 22px 20px;box-shadow:var(--sh);transition:transform .18s,box-shadow .18s}
+.cm42-c:hover{transform:translateY(-3px)}
+.cm42-c.hl{border:2px solid var(--o)}
+.cm42-c.hl.cm42-donations{border-color:var(--green)}
+.cm42-b{position:absolute;top:-12px;right:18px;background:var(--o);color:#fff;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 12px;border-radius:999px;white-space:nowrap;max-width:calc(100% - 36px);overflow:hidden;text-overflow:ellipsis}
+.cm42-donations .cm42-b{background:var(--green)}
+.cm42-i{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:var(--gray-bg);color:var(--ink);font-size:1.3rem;margin-bottom:6px}
+.cm42-tickets .cm42-i{background:var(--o-100);color:var(--o-d)}
+.cm42-donations .cm42-i{background:var(--green-bg);color:var(--green)}
+.cm42-applications .cm42-i{background:var(--blue-bg);color:var(--blue)}
+.cm42-t{font-size:1.08rem}
+.cm42-x{margin:0;color:var(--mut);font-size:.88rem;line-height:1.5;flex:1}
+.cm42-f{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.cm42-f small{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.cm42-f strong{font-size:2rem;line-height:1;font-weight:800;color:var(--ink)}
+.cm42-donations .cm42-f strong{color:var(--green)}
+.cm42-ed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cm42-fs{border:1px solid var(--line);border-radius:14px;padding:10px 14px 14px;margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+.cm42-fs legend{font-weight:700;padding:0 6px;display:flex;align-items:center;gap:6px}
+.cm42-ck{display:flex;align-items:center;gap:8px;font-size:.92rem;cursor:pointer}
+.cm42-ord{max-width:110px;margin:0}
+.cm42-promo{margin-bottom:12px}
+@media (max-width:1000px){.cm42-g{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}}
+@media (max-width:760px){.cm42-ed{grid-template-columns:1fr}}
+@media (max-width:560px){.cm42-g{grid-template-columns:1fr}.cm42-c{padding:22px 18px 18px}.cm42-f strong{font-size:1.8rem}}

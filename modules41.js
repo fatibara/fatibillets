@@ -27,4 +27,4 @@ F.evDel41 = async (f, form) => {
   $('#dlg').close(); DATA = null; toast('Événement supprimé.'); await render();
 };
 
-boot();
+// boot() est désormais appelé par modules42.js.
