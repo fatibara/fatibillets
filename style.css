@@ -2061,3 +2061,18 @@ div.chart>i{display:block;flex:1;background:var(--o);border-radius:4px 4px 0 0;m
 @media (max-width:1000px){.cm42-g{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}}
 @media (max-width:760px){.cm42-ed{grid-template-columns:1fr}}
 @media (max-width:560px){.cm42-g{grid-template-columns:1fr}.cm42-c{padding:22px 18px 18px}.cm42-f strong{font-size:1.8rem}}
+
+/* Lot 57 : menu d'actions « 3 points » par ligne */
+.mn45-b{display:inline-grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:10px;background:#fff;color:#1F2937;cursor:pointer;vertical-align:middle}
+.mn45-b:hover,.mn45-b[aria-expanded="true"]{background:#FFF4EA;border-color:var(--o)}
+.mn45-b:focus-visible{outline:2px solid var(--o);outline-offset:2px}
+.gv .mn45-b{background:transparent;color:inherit;border-color:rgba(212,178,106,.5)}.gv .mn45-b:hover{background:rgba(212,178,106,.16)}
+.gvc-a.mn45-box,.ev-item .row.mn45-box{justify-content:flex-end}
+.mn45-p{margin:0;padding:6px;min-width:210px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);overflow:auto;background:#fff;color:#1F2937;border:1px solid #E5E7EB;border-radius:14px;box-shadow:0 18px 44px -14px rgba(15,23,42,.45);text-align:left;white-space:normal}
+.mn45-p[popover]{position:fixed;inset:auto}
+.mn45-p:not([hidden]):not([popover]){display:flex;flex-direction:column;gap:2px;position:relative}
+.mn45-p:popover-open{display:flex;flex-direction:column;gap:2px}
+.mn45-p>button,.mn45-p>a{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:9px 12px;border-radius:9px;font:inherit;font-size:.92rem;font-weight:600;color:#1F2937;cursor:pointer}
+.mn45-p>button:hover,.mn45-p>a:hover{background:#F3F4F6}.mn45-p>button:focus-visible,.mn45-p>a:focus-visible{outline:2px solid var(--o);outline-offset:-2px}
+.mn45-p>.mn45-d{color:#B91C1C}.mn45-p>.mn45-d:hover{background:#FEF2F2}.mn45-p>:not(.mn45-d)+.mn45-d{margin-top:4px;box-shadow:0 -3px 0 -2px #E5E7EB}
+.mn45-p>:disabled{opacity:.5;cursor:default}

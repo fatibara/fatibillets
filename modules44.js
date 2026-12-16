@@ -157,4 +157,4 @@ F.newEvent2 = async (f, form) => {
 
 if (typeof EN === 'object') Object.assign(EN, { 'Publier': 'Publish', 'Aperçu': 'Preview', 'Voir en ligne': 'View online', 'Ventes en ligne terminées': 'Online sales ended', 'Publication et réglages': 'Publishing and settings', 'Accès et artistes': 'Access and artists' });
 
-boot();
+// boot() est désormais appelé par modules45.js.
