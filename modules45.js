@@ -80,4 +80,4 @@ document.addEventListener('click', e => {
   if (app) new MutationObserver(mn45Scan).observe(app, { childList: true, subtree: true });
 }
 
-boot();
+// boot() est désormais appelé par modules46.js.
