@@ -11,15 +11,27 @@
 /* ---------- 1. PRIX ---------- */
 let PX47 = new Map(); // "catégorie|date" → prix de la catégorie (billets physiques sans valeur faciale)
 const px47Key = (tier, at) => norm(String(tier || '')) + '|' + Math.round(ts(at) / 6e4);
+// Impression d'un lot : batch_tickets ne renvoie ni prix, ni valeur faciale, ni canal → on prend la valeur faciale du lot.
+let BF47 = null; // valeur faciale du lot en cours d'impression (null = inconnue)
+const phys47 = k => k.channel === 'physique' || !!UI.pdBatch;
 function px47(k, ev) {
   const v = +k.price > 0 ? +k.price : +k.face_price > 0 ? +k.face_price : 0, cur = ev.currency;
   if (v) return money(v, cur);
-  if (k.channel === 'physique' && k.face_price == null) { const t = PX47.get(px47Key(k.tier, k.date)); return t > 0 ? money(t, cur) : t === 0 ? 'Gratuit' : ''; }
+  if (phys47(k) && k.face_price == null) {
+    if (UI.pdBatch && BF47 != null) return BF47 > 0 ? money(BF47, cur) : 'Gratuit';
+    const t = PX47.get(px47Key(k.tier, k.date)); return t > 0 ? money(t, cur) : t === 0 ? 'Gratuit' : '';
+  }
   return 'Gratuit';
 }
 async function px47Load(id) {
-  PX47 = new Map();
-  if (!(window.__parts || []).some(k => k.channel === 'physique' && !(+k.price > 0) && k.face_price == null)) return;
+  PX47 = new Map(); BF47 = null;
+  if (UI.pdBatch) {
+    const find = () => (((window.__bt28 && window.__bt28.batches) || []).find(x => x.id === UI.pdBatch) || null);
+    let b = find();
+    if (!b) { try { window.__bt28 = await rpc2('org_ticket_batches', { p_event: id }); b = find(); } catch (e) { /* repli : prix de la catégorie */ } }
+    if (b && b.face_price != null && isFinite(+b.face_price)) BF47 = +b.face_price;
+  }
+  if (!(window.__parts || []).some(k => phys47(k) && !(+k.price > 0) && k.face_price == null)) return;
   try {
     const r = await sb.from('event_dates').select('starts_at,tiers!tiers_date_id_fkey(name,price)').eq('event_id', id);
     (r.data || []).forEach(d => (d.tiers || []).forEach(t => PX47.set(px47Key(t.name, d.starts_at), +t.price || 0)));
