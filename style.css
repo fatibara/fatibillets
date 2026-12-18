@@ -2076,3 +2076,67 @@ div.chart>i{display:block;flex:1;background:var(--o);border-radius:4px 4px 0 0;m
 .mn45-p>button:hover,.mn45-p>a:hover{background:#F3F4F6}.mn45-p>button:focus-visible,.mn45-p>a:focus-visible{outline:2px solid var(--o);outline-offset:-2px}
 .mn45-p>.mn45-d{color:#B91C1C}.mn45-p>.mn45-d:hover{background:#FEF2F2}.mn45-p>:not(.mn45-d)+.mn45-d{margin-top:4px;box-shadow:0 -3px 0 -2px #E5E7EB}
 .mn45-p>:disabled{opacity:.5;cursor:default}
+
+/* v51 — lot 59 : logo, prix et 10 billets par feuille A4 */
+.tk47-l,.tk47-a{box-sizing:border-box}
+.tk47-l{flex:none;display:flex;align-items:center;max-width:26mm}
+.tk47-l img,.tk47-al img{height:100%;width:auto;max-width:100%;object-fit:contain;display:block}
+.tk47-w{background:#fff;border-radius:1mm;padding:.6mm}
+.tk47-fb{display:inline-flex;flex:none;align-self:center;background:#fff;border-radius:.6mm;padding:.35mm .7mm;line-height:0}
+.tk47-fb img{height:4mm;width:auto;display:block}
+.tk47-bp .tk47-fb img{height:3.2mm}.tk29-bg .tk47-fb img,.tk29-cn .tk47-fb img{height:3mm}
+.tk29-bg:has(.tk47-fb){gap:1mm}.tk29-bg:has(.tk47-fb)>*{flex:none}.tk29-bg:has(.tk47-fb) .tk29-qr{flex:0 1 auto;width:auto!important;min-height:17mm;max-height:26mm;aspect-ratio:1}
+.tk29-main>.tk47-fb,.tk29-vt-b>.tk47-fb,.tk29-cn-m>.tk47-fb{align-self:flex-start}
+.tk47-row{display:flex;align-items:center;justify-content:space-between;gap:2mm;min-width:0}
+.tk47-row>:first-child{min-width:0}
+.tk47-l-bd{align-self:center;margin-left:2mm;max-width:30mm}
+.tk47-l-bg{margin-top:-1mm;max-width:80%}
+.tk47-l-vt{align-self:flex-start;max-width:70%;margin-bottom:1mm}
+.tk47-l-th{max-width:22em;margin:-.5em 0;margin-right:auto}
+.tk47-l-cn{max-width:45%}
+.tk47-l-off{margin-left:auto;max-width:34mm;margin-top:-2mm;margin-bottom:-2mm}
+.tk47-bp{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1mm;padding:0 2.5mm}
+.tk47-bp b{font-size:1.75em;font-weight:900;white-space:nowrap;line-height:1}
+.tk29-bg .tk47-gp{font-size:1.15em;font-weight:800;line-height:1}
+.tk47-a{position:absolute;transform:translate(-50%,-50%);z-index:5}
+.tk47-al{display:flex;align-items:center;max-width:60%}
+.tk47-ap{font-weight:800;white-space:nowrap;line-height:1.1;padding:.35em .7em;border-radius:99em;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tk47-ap-tk{background:var(--onac);color:var(--ac);box-shadow:inset 0 0 0 .25mm var(--ac)}
+.tk47-ap-th,.tk47-ap-off{background:#fff;color:#16181f;box-shadow:inset 0 0 0 .25mm rgba(0,0,0,.35)}
+.off{position:relative}
+#pdPreview [data-m47]{cursor:grab;touch-action:none;outline:1.5px dashed rgba(242,106,15,.9);outline-offset:2px;user-select:none;-webkit-user-select:none}
+#pdPreview [data-m47]:active{cursor:grabbing}
+#pdPreview [data-m47]:focus-visible{outline:3px solid #2463EB}
+#pdPreview [data-m47] img{pointer-events:none}
+#pdPreview .tk47-no{outline-color:#D12C1F;opacity:.55}
+.pd47-cols{display:flex;flex-direction:column;gap:16px}.pd47-cols>*{min-width:0}
+.pd47-ap{order:-1;position:sticky;top:72px;z-index:20}.pd47-ap h3{margin:0 0 8px}
+@media(max-width:700px){.pd47-ap{top:60px;padding:12px}}@media(max-height:620px){.pd47-ap{position:static}}
+.pd47s{display:grid;gap:10px}.pd47s[hidden],.pd47s [hidden]{display:none!important}
+.pd47m{font-size:.86rem;line-height:1.45;border-radius:10px}.pd47m:empty{display:none}
+.pd47m.ok{background:#EEF8F1;color:#14532D;padding:9px 12px}.pd47m.ko{background:#FEF2F2;color:#991B1B;padding:10px 12px;display:grid;gap:8px}
+.pd47m .row{gap:8px;flex-wrap:wrap}
+.pd47{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0;display:grid;gap:10px;min-width:0}
+.pd47 legend{font-weight:700;padding:0 6px}
+.pd47 input[type=range]{width:100%;accent-color:var(--o)}
+.pd47-l{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pd47-l img{height:44px;max-width:130px;object-fit:contain;border:1px solid var(--line);border-radius:8px;padding:3px;background:#fff}
+.s47-c{position:relative;overflow:hidden;box-sizing:border-box;flex:none;background:#fff}
+.s47-c::after{content:"";position:absolute;inset:0;border:.2mm dashed #8a8a8a;pointer-events:none;z-index:9}
+.s47-z{transform-origin:0 0}
+.s47-z>.print-tk{border-radius:0;border-color:transparent}
+.tk29-vt:has(.tk47-fb) .tk29-vt-h,.tk29-vt:has(.tk47-fb) .tk29-vt-b{flex:none}.tk29-vt:has(.tk47-fb) .tk29-vt-q{min-height:0}.tk29-vt:has(.tk47-fb) .tk29-vt-q>*{flex:none}
+.tk29-vt:has(.tk47-fb) .tk29-vt-q .tk29-qr{flex:0 1 auto;width:auto!important;min-height:20mm;aspect-ratio:1}
+/* billets réduits (10 par feuille) : le texte long passe à la ligne au lieu d'être coupé */
+.s47-z .tk35-ft{display:none}
+.s47-z .tk35-g2,.s47-z .tk29-cl .tk29-foot{flex-wrap:wrap;row-gap:.5em}
+.s47-z .tk29-cl .tk29-who{flex:1 0 100%;order:-1}
+.s47-z .tk35-lieu b,.s47-z .tk29-cl .tk29-g b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.s47-z .tk35-g{align-items:flex-start}
+.s47{display:grid;gap:14px;overflow-x:auto}
+.s47-pg{display:grid;gap:0;justify-content:center;width:max-content;padding:5mm;background:#fff;border:1px solid var(--line)}
+@media print{
+  .s47{display:block!important;overflow:visible!important}
+  .s47-pg{width:auto;padding:0;border:0;break-after:page;page-break-after:always;break-inside:avoid}
+  .s47-pg:last-child{break-after:auto;page-break-after:auto}
+}

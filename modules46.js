@@ -95,4 +95,4 @@ render = async function () {
   return go ? _render46.apply(this, arguments) : undefined;
 };
 
-boot();
+// boot() est désormais appelé par modules47.js.
