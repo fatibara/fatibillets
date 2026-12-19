@@ -98,13 +98,16 @@ const pos47 = d => ((d.pos || {})[pos47Key(d)]) || {};
 const logo47 = d => safeUrl(d.orgLogo) || (typeof ME !== 'undefined' && ME && safeUrl(ME.org_logo)) || '';
 const FB47 = '<span class="tk47-fb"><img src="logo.png" alt="FatiBillet"></span>';
 function frag47(h) { const t = document.createElement('template'); t.innerHTML = h; return t.content.firstElementChild; }
+const PH47 = 3; // photos en plus du logo
+const photos47 = d => (Array.isArray(d.photos) ? d.photos : []).map(u => safeUrl(u)).filter(Boolean).slice(0, PH47);
+const def47 = i => ({ x: 10 + i * 14, y: 84, s: .9 }); // place de départ ; corrigée sur l'aperçu si elle touche le QR code
 const base47 = (W, H) => Math.max(5, Math.min(14, Math.min(W, H) * .2)); // hauteur de référence du logo déplacé, en mm
 function deco47(html, k, d, ev, W, H) {
   const r = frag47(html); if (!r) return html;
   const $1 = s => r.querySelector(s), kind = r.classList.contains('tk35') ? 'th' : ['bd', 'cl', 'bg', 'cn', 'vt'].find(c => r.classList.contains('tk29-' + c)) || (r.classList.contains('off') ? 'off' : ''); if (!kind) return html;
   const price = d.showPrice === false ? '' : px47(k, ev), url = d.showOrg === false ? '' : logo47(d), P = pos47(d), cls = d.orgBg === false ? '' : ' tk47-w';
   const put = (o, h) => { const e = frag47(h); o(e); return e; };
-  const abs = (p, t, inner, c) => { const s = Math.max(.4, Math.min(3, +p.s || 1)), b = base47(W, H); return `<div class="tk47-a ${c}" data-m47="${t}" style="left:${+p.x}%;top:${+p.y}%;${t === 'l' ? `height:${(b * s).toFixed(2)}mm` : `font-size:${(b * .42 * s).toFixed(2)}mm`}">${inner}</div>`; };
+  const abs = (p, t, inner, c) => { const s = Math.max(.4, Math.min(3, +p.s || 1)), b = base47(W, H); return `<div class="tk47-a ${c}" data-m47="${t}" style="left:${+p.x}%;top:${+p.y}%;${t !== 'p' ? `height:${(b * s).toFixed(2)}mm` : `font-size:${(b * .42 * s).toFixed(2)}mm`}">${inner}</div>`; };
   // logo FatiBillet, toujours présent en petit
   if (kind === 'cn') { const q = $1('.tk29-qc'); (q || $1('.tk29-cn-m')).appendChild(frag47(FB47)); }
   else { const br = $1('.tk29-br'); if (br) br.replaceWith(frag47(FB47)); else if (kind === 'cl' || kind === 'vt') ($1('.tk29-main') || $1('.tk29-vt-b')).appendChild(frag47(FB47)); }
@@ -125,6 +128,8 @@ function deco47(html, k, d, ev, W, H) {
       }, `<div class="tk47-l tk47-l-${kind}${cls}" data-m47="l" style="height:${h ? h.toFixed(2) + 'mm' : '2.7em'}">${img}</div>`);
     }
   }
+  // photos en plus du logo (3 au maximum), toujours déplaçables
+  photos47(d).forEach((u, i) => { const t = 'f' + i; r.appendChild(frag47(abs(P[t] || def47(i), t, `<img src="${esc(u)}" alt="">`, 'tk47-al tk47-af' + cls))); });
   // prix
   if (price) {
     const t = esc(price);
@@ -159,14 +164,44 @@ offRecto = function (k, ev) {
 
 /* ---------- 4. PROTECTION DU QR CODE ---------- */
 // Le logo ou le prix déplacé couvre-t-il le QR code, ou la partie collée du bracelet ?
-function bad47(root) {
-  const t = root.querySelector('.print-tk, .off') || root, hit = (a, b, m) => a.left < b.right - m && a.right > b.left + m && a.top < b.bottom - m && a.bottom > b.top + m;
-  for (const m of t.querySelectorAll('.tk47-a')) {
-    const a = m.getBoundingClientRect(); if (!a.width) continue;
-    for (const z of t.querySelectorAll('.tk29-qr, .tk35-qr, .off-qr')) if (hit(a, z.getBoundingClientRect(), 0)) return ['qr', m.dataset.m47];
-    const c = t.querySelector('.tk29-bd-tab'); if (c && hit(a, c.getBoundingClientRect(), 1)) return ['tab', m.dataset.m47];
-  }
+const hit47 = (a, b, m) => a.left < b.right - m && a.right > b.left + m && a.top < b.bottom - m && a.bottom > b.top + m;
+function bad47El(t, m) { // un élément déplacé (logo, prix, photo) touche-t-il une zone interdite ?
+  const a = m.getBoundingClientRect(); if (!a.width) return null;
+  for (const z of t.querySelectorAll('.tk29-qr, .tk35-qr, .off-qr')) if (hit47(a, z.getBoundingClientRect(), 0)) return 'qr';
+  const c = t.querySelector('.tk29-bd-tab'); if (c && hit47(a, c.getBoundingClientRect(), 1)) return 'tab';
   return null;
+}
+function bad47(root) {
+  const t = root.querySelector('.print-tk, .off') || root;
+  for (const m of t.querySelectorAll('.tk47-a')) { const b = bad47El(t, m); if (b) return [b, m.dataset.m47]; }
+  return null;
+}
+function text47(k) { // rectangles des textes du billet (hors logo, prix et photos déplacés)
+  const R = [], w = document.createTreeWalker(k, NodeFilter.SHOW_TEXT), rg = document.createRange();
+  for (let n; (n = w.nextNode());) { if (!n.nodeValue.trim() || n.parentElement.closest('.tk47-a')) continue; rg.selectNodeContents(n); for (const r of rg.getClientRects()) if (r.width) R.push(r); }
+  k.querySelectorAll('img, svg').forEach(i => { if (!i.closest('.tk47-a') && !i.closest('.tk29-qr, .tk35-qr, .off-qr')) { const r = i.getBoundingClientRect(); if (r.width) R.push(r); } }); // logo FatiBillet, affiche…
+  return R;
+}
+// Photo sans place choisie : on lui trouve une place libre (ni QR code, ni zone collée, ni sur le logo ou une autre photo).
+function free47() {
+  const k = tk47El(); if (!k) return false; let moved = false;
+  for (const m of k.querySelectorAll('.tk47-af')) {
+    const t = m.dataset.m47, im = m.querySelector('img'); if (pos47(UI.pd)[t]) continue;
+    if (im && !(im.complete && im.naturalWidth)) { if (!im.complete) im.addEventListener('load', () => { if (!DG47) pdPreview(); }, { once: true }); continue; } // taille connue seulement une fois l'image chargée
+    const others = [...k.querySelectorAll('.tk47-a, [data-m47="l"]')].filter(o => o !== m).map(o => o.getBoundingClientRect());
+    const txt = text47(k); // le moins de texte caché possible
+    const cost = () => { const a = m.getBoundingClientRect(); if (bad47El(k, m) || others.some(o => hit47(a, o, 0))) return Infinity; return txt.reduce((s, b) => s + Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)), 0); };
+    const p0 = { x: parseFloat(m.style.left), y: parseFloat(m.style.top), s: def47(0).s };
+    let best = p0, bc = cost(); const h0 = parseFloat(m.style.height) / p0.s;
+    // billet petit et chargé : on essaie aussi la photo en plus petit
+    for (const s of [p0.s, .6]) {
+      if (bc <= 0) break; m.style.height = (h0 * s).toFixed(2) + 'mm';
+      for (let y = 84; bc > 0 && y >= 16; y -= 17) for (let x = 10; bc > 0 && x <= 90; x += 10) { const p = in47(m, k, { x, y, s }); m.style.left = p.x + '%'; m.style.top = p.y + '%'; const c = cost(); if (c < bc * (s < p0.s ? .5 : 1) - .5) { bc = c; best = p; } }
+    }
+    m.style.height = (h0 * best.s).toFixed(2) + 'mm'; m.style.left = best.x + '%'; m.style.top = best.y + '%';
+    setPos47(t, best); moved = true;
+  }
+  return moved;
 }
 const BAD47 = { qr: 'Impossible ici : le QR code doit rester visible pour le contrôle à l\'entrée.', tab: 'Impossible ici : cette partie du bracelet sera collée.' };
 function setPos47(t, p) {
@@ -186,7 +221,11 @@ pdPreview = function () {
     <p class="sm mut" style="margin:10px 0 0">${L.length} billet(s) correspondant(s) à imprimer${L.length ? '' : ' — l\'aperçu montre un exemple fictif'}${sh ? ` · <b>${sh} feuille(s) ${esc(g.S.name)}</b>, ${g.n} par feuille` : ''}.${L.length > 500 ? ' Les 500 premiers seront imprimés.' : ''}</p>`;
   const sc = box.firstElementChild, tk = sc.firstElementChild, avail = box.clientWidth - 28, w = tk.offsetWidth, h = tk.offsetHeight;
   if (w && avail > 50) { const z = Math.max(Math.min(avail / w, 2.4, (innerWidth < 700 ? 170 : 280) / h), Math.min(1, 46 / h)); tk.style.transformOrigin = '0 0'; tk.style.transform = `scale(${z})`; sc.style.width = (w * z) + 'px'; sc.style.height = (h * z) + 'px'; sc.style.overflow = 'hidden'; }
-  sc.querySelectorAll('[data-m47]').forEach(e => { e.tabIndex = 0; e.setAttribute('role', 'button'); e.setAttribute('aria-label', (e.dataset.m47 === 'l' ? 'Logo' : 'Prix') + ' : faire glisser, ou déplacer avec les flèches du clavier'); });
+  if (!DG47) free47();
+  sc.querySelectorAll('[data-m47]').forEach(e => { const t = e.dataset.m47; e.tabIndex = 0; e.setAttribute('role', 'button'); e.setAttribute('aria-label', (t === 'l' ? 'Logo' : t === 'p' ? 'Prix' : 'Photo ' + (+t.slice(1) + 1)) + ' : faire glisser, ou déplacer avec les flèches du clavier'); });
+  const pl = $('#pd47Ph'), ph = photos47(d), q0 = pos47(d);
+  const sig = ph.join('|') + '#' + pos47Key(d); // ne pas reconstruire la liste pendant qu'un curseur de taille bouge
+  if (pl && pl.dataset.sig !== sig) pl.dataset.sig = sig, pl.innerHTML = ph.map((u, i) => `<div class="pd47-p"><img src="${esc(u)}" alt="Photo ${i + 1}"><b class="sm">Photo ${i + 1}</b><label class="f">Taille<input type="range" min="40" max="300" step="5" value="${Math.round(((q0['f' + i] && q0['f' + i].s) || def47(i).s) * 100)}" data-f47="${i}"></label><button type="button" class="btn s ghost" data-a="ph47Off" data-v="${i}">Retirer</button></div>`).join('') + (ph.length < PH47 ? `<label class="f">Ajouter une photo (${ph.length}/${PH47}) : sponsor, artiste, partenaire… (PNG, JPG ou WebP, 3 Mo maximum)<input type="file" id="pd47PhFile" accept="image/png,image/jpeg,image/webp"></label>` : `<p class="xs mut" style="margin:0">${PH47} photos au maximum : retirez-en une pour en mettre une autre.</p>`);
   const note = $('#pd35Note'); if (note) note.hidden = !P.theme;
   const f = $('#pdForm'); if (f) ['bg', 'fg', 'accent'].forEach(m => { const i = f.elements[m]; if (i && i.closest('label')) i.closest('label').style.opacity = P.theme ? '.45' : ''; });
   msg47(d);
@@ -252,7 +291,8 @@ ORG_R.impression = async (...a) => {
     <div class="pd47-l" id="pd47Logo"></div>
     <label class="f">Envoyer un logo (PNG, JPG ou WebP, 3 Mo maximum)<input type="file" id="pd47File" accept="image/png,image/jpeg,image/webp"></label>
     <div class="g2"><label class="f">Taille du logo<input type="range" min="40" max="300" step="5" value="100" id="pd47Sl"></label><label class="f">Taille du prix<input type="range" min="40" max="300" step="5" value="100" id="pd47Sp"></label></div>
-    <p class="xs mut" style="margin:0"><b>Sur l'aperçu, faites glisser le logo et le prix</b> avec le doigt ou la souris. Le logo FatiBillet reste affiché en petit.</p>
+    <h4 style="margin:6px 0 0">Photos en plus du logo</h4><div class="stack" id="pd47Ph"></div>
+    <p class="xs mut" style="margin:0"><b>Sur l'aperçu, faites glisser le logo, les photos et le prix</b> avec le doigt ou la souris. Rien ne peut couvrir le QR code. Le logo FatiBillet reste affiché en petit.</p>
     <div><button type="button" class="btn s ghost" data-a="reset47">Remettre à leur place</button></div></fieldset>`;
   return h.replace(/(<label class="f">Titre \(vide)/, box + '$1').replace('<div class="cols"><form class="card pad stack" id="pdForm"', '<div class="pd47-cols"><form class="card pad stack" id="pdForm"').replace('<div class="card pad sticky"><h3>Aperçu</h3>', '<div class="card pad pd47-ap"><h3>Aperçu</h3>');
 };
@@ -296,7 +336,7 @@ Object.assign(A, {
   cut47(el) { set47({ w: +el.dataset.v }); toast(`Bracelet raccourci à ${el.dataset.v} mm. La zone adhésive reste au bout.`); },
 });
 document.addEventListener('input', e => {
-  const t = { pd47Sl: 'l', pd47Sp: 'p' }[e.target.id]; if (!t) return; const p = now47(t), v = e.target.value; if (!p) return;
+  const t = { pd47Sl: 'l', pd47Sp: 'p' }[e.target.id] || (e.target.dataset && e.target.dataset.f47 != null && e.target.closest('#pd47Ph') ? 'f' + e.target.dataset.f47 : ''); if (!t) return; const p = now47(t), v = e.target.value; if (!p) return;
   p.s = v / 100; try47(t, p);
 });
 document.addEventListener('change', async e => {
@@ -307,13 +347,41 @@ document.addEventListener('change', async e => {
   catch (x) { toast(x.message || 'Envoi impossible.'); }
   i.disabled = false; i.value = '';
 });
+// Photos en plus du logo : chaque envoi s'ajoute (il ne remplace plus le logo).
+document.addEventListener('change', async e => {
+  if (e.target.id !== 'pd47PhFile') return; const i = e.target, f = i.files && i.files[0], id = UI.pdFor; if (!f) return;
+  if (!/^image\/(png|jpeg|webp)$/.test(f.type)) { i.value = ''; return toast('Choisissez une image PNG, JPG ou WebP.'); }
+  if (photos47(UI.pd).length >= PH47) { i.value = ''; return toast(`${PH47} photos au maximum.`); }
+  i.disabled = true; toast('Envoi de la photo…');
+  try {
+    const u = await uploadImage(f); if (UI.pdFor !== id || !safeUrl(u)) return;
+    pdRead(); const ph = photos47(UI.pd); if (ph.length >= PH47) return toast(`${PH47} photos au maximum.`);
+    UI.pd.photos = ph.concat(u); pdPreview(); toast('Photo ajoutée : faites-la glisser sur l\'aperçu, puis « Enregistrer le modèle ».');
+  } catch (x) { toast(x.message || 'Envoi impossible.'); }
+  if (i.isConnected) { i.disabled = false; i.value = ''; }
+});
+// Retire la photo n° i ; les places des photos suivantes suivent (f2 → f1…), pour tous les formats.
+function ph47Del(i) {
+  const d = UI.pd, ph = photos47(d); if (!(i >= 0 && i < ph.length)) return;
+  ph.splice(i, 1); d.photos = ph;
+  const P = {}; for (const [K, o] of Object.entries(d.pos || {})) {
+    const n = {}; for (const [t, v] of Object.entries(o)) { const m = /^f(\d)$/.exec(t); if (!m) n[t] = v; else if (+m[1] < i) n[t] = v; else if (+m[1] > i) n['f' + (m[1] - 1)] = v; }
+    if (Object.keys(n).length) P[K] = n;
+  }
+  d.pos = P;
+}
 Object.assign(A, {
+  ph47Off(el) { ph47Del(+el.dataset.v); pdPreview(); },
   logo47Off() { UI.pd.orgLogo = ''; pdPreview(); },
   reset47() { const p = Object.assign({}, UI.pd.pos || {}); delete p[pos47Key(UI.pd)]; UI.pd.pos = p; pdPreview(); },
 });
 F.pdSave = async (f, form) => {
   pdRead(); const d = UI.pd, p = {};
-  ['format', 'w', 'h', 'bg', 'fg', 'accent', 'title', 'subtitle', 'showLogo', 'showQR', 'showCode', 'showHolder', 'showDates', 'showPrice', 'showOrg', 'orgBg', 'orgLogo', 'paper', 'sheet', 'sheetW', 'sheetH', 'per', 'pos'].forEach(k => { if (d[k] !== undefined) p[k] = d[k]; });
+  ['format', 'w', 'h', 'bg', 'fg', 'accent', 'title', 'subtitle', 'showLogo', 'showQR', 'showCode', 'showHolder', 'showDates', 'showPrice', 'showOrg', 'orgBg', 'orgLogo', 'photos', 'paper', 'sheet', 'sheetW', 'sheetH', 'per', 'pos'].forEach(k => { if (d[k] !== undefined) p[k] = d[k]; });
+  if (p.photos) p.photos = photos47(p);
+  // La base garde 5000 caractères au plus : si besoin, on ne garde que les places du format affiché.
+  if (JSON.stringify(p).length > 4800 && p.pos) { const K = pos47Key(d); p.pos = p.pos[K] ? { [K]: p.pos[K] } : {}; }
+  if (JSON.stringify(p).length > 5000) return toast('Modèle trop chargé pour être enregistré : retirez une photo.');
   await rpc2('save_print_design', { p_event: form.dataset.id, p }); toast('Modèle enregistré pour cet événement.');
 };
 
@@ -327,7 +395,7 @@ A.pdPrint = async function (el) {
   await loadData().catch(() => null);
   const g = lay47(d), paper = d.paper || 'sheet', dl = $('#dlg'), S = g.S;
   if (!g.ok) { msg47(d); const m = $('#pd47Msg'); if (m) m.scrollIntoView({ behavior: 'smooth', block: 'center' }); return toast(g.msg); }
-  const sheet = () => {
+  const sheet = (d = UI.pd) => {
     if (!g.cols) return `<div class="print-sheet pd35-sheet ${paper === 'exact' ? 'pd35-exact' : ''}">${L.map(k => ticketHTML(k, d, ev)).join('')}</div>`;
     const pg = [], per = g.n; for (let i = 0; i < L.length; i += per) pg.push(`<section class="s47-pg" style="grid-template-columns:repeat(${g.cols},${g.w.toFixed(2)}mm);grid-auto-rows:${g.h.toFixed(2)}mm">${L.slice(i, i + per).map(k => ticketHTML(k, d, ev)).join('')}</section>`);
     return `<div class="s47">${pg.join('')}</div>`;
@@ -340,7 +408,13 @@ A.pdPrint = async function (el) {
   if (dl) dl.classList.add('dlg-wide', 'pd35-dlg');
   const out = $('#s47Out'); await imgs47(out); if (!out.isConnected || !dl.open) return;
   // Dernière sécurité : aucun QR code couvert, sur aucun billet.
-  if ([...out.querySelectorAll('.print-tk')].some(t => bad47(t))) { const p = Object.assign({}, d.pos); delete p[pos47Key(d)]; d.pos = p; out.innerHTML = sheet(); pdPreview(); toast('Le logo ou le prix couvrait un QR code : ils ont été remis à leur place.'); await imgs47(out); }
+  const badAll = () => [...out.querySelectorAll('.print-tk')].some(t => bad47(t));
+  if (badAll()) {
+    const p = Object.assign({}, d.pos); delete p[pos47Key(d)]; d.pos = p; pdPreview(); out.innerHTML = sheet(); await imgs47(out);
+    if (badAll()) { out.innerHTML = sheet(Object.assign({}, d, { photos: [] })); await imgs47(out); toast('Une photo couvrait un QR code : les billets sont imprimés sans les photos. Replacez-les sur l\'aperçu.'); }
+    else toast('Le logo, le prix ou une photo couvrait un QR code : ils ont été remis à leur place.');
+    if (!out.isConnected || !dl.open) return;
+  }
   if (UI.pdBatch && /^#\/org\/impression\/[^/]+\/[0-9a-f-]{36}/i.test(location.hash)) rpc2('batch_printed', { p_batch: UI.pdBatch, p_count: L.length }).catch(() => {});
   setTimeout(() => { if (out.isConnected && dl.open) window.print(); }, 300);
 };
