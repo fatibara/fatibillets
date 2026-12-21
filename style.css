@@ -2146,3 +2146,9 @@ div.chart>i{display:block;flex:1;background:var(--o);border-radius:4px 4px 0 0;m
 .pd47-p img{grid-row:1/3;width:56px;height:56px;object-fit:contain;background:#fff;border-radius:6px;border:1px solid var(--line,#e6e1dc)}
 .pd47-p .f{margin:0}
 .pd47-p .btn{grid-row:1/3;grid-column:3}
+
+/* Lot 61 : billets protégés, envoi par e-mail */
+.g48 h2{margin:0;font-size:1.15rem}
+.g48-m{overflow-wrap:anywhere}
+.g48-n{display:flex;gap:8px;align-items:flex-start}
+.g48-n>.ico,.g48-n>svg{flex:none;margin-top:2px}

@@ -419,4 +419,4 @@ A.pdPrint = async function (el) {
   setTimeout(() => { if (out.isConnected && dl.open) window.print(); }, 300);
 };
 
-boot();
+// boot() est désormais appelé par modules48.js.

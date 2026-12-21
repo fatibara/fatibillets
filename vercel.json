@@ -9,5 +9,26 @@
       "source": "/sw.js",
       "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        { "type": "query", "key": "p", "value": "(?<p>[a-z0-9/-]+)" },
+        { "type": "header", "key": "user-agent", "value": ".*(WhatsApp|facebookexternalhit|Facebot|Twitterbot|TelegramBot|LinkedInBot|Slackbot|Discordbot|SkypeUriPreview|Snapchat|Pinterest).*" }
+      ],
+      "destination": "/api/apercu?p=:p",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/:k(e|vote|classement|ceremonie|candidat|cagnotte|inscription|lieu|organisateur|compagnie)/:a",
+      "destination": "/api/apercu?p=:k/:a"
+    },
+    {
+      "source": "/:k(e|vote|classement|ceremonie|candidat|cagnotte|inscription|lieu|organisateur|compagnie)/:a/:b",
+      "destination": "/api/apercu?p=:k/:a/:b"
+    }
   ]
 }
