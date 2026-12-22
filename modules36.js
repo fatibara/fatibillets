@@ -23,7 +23,7 @@ function vh36List(R, cand) {
 
 /* ---------- 1. PAGE DU CANDIDAT : SECTION HISTORIQUE ---------- */
 async function vh36Candidate() {
-  const m = /^#\/candidat\/([^/]+)\/([^/?]+)/.exec(location.hash || ''); if (!m) return;
+  const m = /^#\/candidat\/([^/]+)\/([^/?]+)/.exec(hash49() || ''); if (!m) return;
   const host = $('.gv-cp-in'); if (!host || $('#vh36')) return;
   const R = await vh36Load(m[2]); if (!R.enabled || $('#vh36')) return;
   const name = ($('.gv-cp-m .gv-h1') || {}).textContent || '';
@@ -51,7 +51,7 @@ Object.assign(A, {
     if (!R.enabled) return toast('L\'organisateur a choisi de ne pas afficher l\'historique des votes.');
     const card = el.closest('.gv-card'), nm = card ? (card.querySelector('.gv-cn') || {}).textContent : '';
     modal(`<div class="vh36 vh36-m"><div class="vh36-h"><div><span class="gv-kick">HISTORIQUE DES VOTES</span><h2 style="margin:4px 0 0">${esc(nm || 'Candidat')}</h2></div><span class="vh36-c"><b>${num(R.voters || 0)}</b> votant${+R.voters > 1 ? 's' : ''}</span></div>
-      <div class="vh36-b" id="vh36-b">${vh36List(R, el.dataset.id)}</div><div class="row between" style="margin-top:12px"><a class="btn s" href="#/candidat/${esc((location.hash.split('/')[2] || ''))}/${esc(el.dataset.id)}" data-a="close">Voir le profil et voter</a><button class="btn s ghost" data-a="close">Fermer</button></div></div>`);
+      <div class="vh36-b" id="vh36-b">${vh36List(R, el.dataset.id)}</div><div class="row between" style="margin-top:12px"><a class="btn s" href="#/candidat/${esc((hash49().split('/')[2] || ''))}/${esc(el.dataset.id)}" data-a="close">Voir le profil et voter</a><button class="btn s ghost" data-a="close">Fermer</button></div></div>`);
   },
   async vh36More(el) {
     el.disabled = true; const R = await vh36Load(el.dataset.id, el.dataset.before), box = el.closest('.vh36-b'), ul = box && box.querySelector('.vh36-l');

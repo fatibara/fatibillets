@@ -197,4 +197,4 @@ render = async function () { const r = await _render48.apply(this, arguments); a
 
 Object.assign(EN, { 'Billets protégés': 'Protected tickets', 'Paiement confirmé': 'Payment confirmed', 'Renvoyer mes billets': 'Resend my tickets', 'J\'ai acheté avec un compte': 'I bought with an account', 'J\'ai acheté sans compte': 'I bought without an account', 'Votre e-mail': 'Your email', 'Billet vendu au guichet': 'Ticket sold at the counter' });
 
-boot();
+// boot() est désormais appelé par modules49.js.

@@ -107,7 +107,7 @@ Object.assign(A, {
 /* ---------- en direct : nouveaux votes ajoutés en haut, heures relatives rafraîchies ---------- */
 async function vs40Refresh() {
   const box = $('#vs40'); if (!box || document.hidden || !box.dataset.camp) return;
-  const camp = box.dataset.camp; if (!location.hash.startsWith('#/vote/' + camp)) return;
+  const camp = box.dataset.camp; if (!hash49().startsWith('#/vote/' + camp)) return;
   const cand = vs40Cand(camp), R = await vs40Load(camp, cand); if (!R.enabled || !document.body.contains(box) || vs40Cand(camp) !== cand) return;
   const ul = box.querySelector('.vs40-l'), b = box.querySelector('.vs40-b'), L = R.items || [];
   if (!ul) { if (L.length && b) b.innerHTML = vs40Body(camp, R); return; }

@@ -152,7 +152,7 @@ F.newEvent2 = async (f, form) => {
   await _newEvent44(f, form);
   // Une fenêtre d'alerte ouverte (ex. plan de salle) reste visible : pas de redirection dans ce cas.
   if (ed44DlgOpen()) return;
-  if (/^#\/(e|org\/modifier)\/[0-9a-f-]{36}/.test(location.hash)) location.hash = '#/org/evenements';
+  if (/^#\/(e|org\/modifier)\/[0-9a-f-]{36}/.test(hash49())) location.hash = '#/org/evenements';
 };
 
 if (typeof EN === 'object') Object.assign(EN, { 'Publier': 'Publish', 'Aperçu': 'Preview', 'Voir en ligne': 'View online', 'Ventes en ligne terminées': 'Online sales ended', 'Publication et réglages': 'Publishing and settings', 'Accès et artistes': 'Access and artists' });

@@ -375,7 +375,7 @@ const A = {
   cat(el) { UI.cat = el.dataset.v; render(); },
   authTab(el) { UI.authTab = el.dataset.v; render(); },
   pickDate(el) { UI.selDate[el.dataset.ev] = el.dataset.d; render(); },
-  qty(el) { const sel = UI.sel[UI.selDate[location.hash.split('/')[2]]]; sel[el.dataset.t] = Math.max(0, (sel[el.dataset.t] || 0) + +el.dataset.d); render(); },
+  qty(el) { const sel = UI.sel[UI.selDate[hash49().split('/')[2]]]; sel[el.dataset.t] = Math.max(0, (sel[el.dataset.t] || 0) + +el.dataset.d); render(); },
   cancelOrder(el) { act(async () => { await rpc('cancel_order', { p_order: el.dataset.order }); }, 'Réservation annulée, places libérées.'); },
   async showTicket(el) { try { const o = await rpc('get_order', { p_id: el.dataset.order }), k = o.tickets.find(x => x.code === el.dataset.code); modal(ticketCard(k, o, false) + `<div class="row noprint" style="margin-top:16px"><button class="btn" style="flex:1" data-a="print">Imprimer / PDF</button><button class="btn ghost" data-a="close">Fermer</button></div>`); } catch (e) { toast(e.message); } },
   print() { window.print(); },

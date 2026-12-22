@@ -131,7 +131,7 @@ VIEWS.classement = async p => {
 };
 VIEWS.ceremonie = async p => {
   const V = await voteData(p[1]); if (!V) return vNotFound(); const P = gvPage(V.c);
-  setTimeout(() => { if (location.hash.startsWith('#/ceremonie/' + p[1])) render(); }, 15000);
+  setTimeout(() => { if (hash49().startsWith('#/ceremonie/' + p[1])) render(); }, 15000);
   return `<div class="gv gv-gala gv-cer" style="${gvStyle(P)}"><div class="gv-wrap"><div class="gv-ht"><span class="gv-kick">${esc(V.c.org_name || '')} · ÉCRAN CÉRÉMONIE</span><h1 class="gv-h1">${esc(V.c.name)}</h1>${ts(V.c.ends_at) > Date.now() ? gvCd(V.c.ends_at, true) : '<span class="gv-tag">Votes clôturés</span>'}<p class="gv-mut">${num(V.tot)} votes · actualisation automatique toutes les 15 secondes</p></div>${gvPodium(V, { ...P, results: 'live', show: { ...P.show, votes: true } }, true).replace(/<a class="gv-btn o s"[^>]*>Voter<\/a>/g, '')}</div></div>`;
 };
 // Merci ! (vote ou contribution confirmés)

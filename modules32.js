@@ -45,7 +45,7 @@ function vs32Animate(n = 0) {
 // Mise à jour en direct sans recharger la page (déplacement fluide des lignes).
 async function vs32Refresh() {
   const box = $('#vs32'); if (!box || document.hidden) return;
-  const id = box.dataset.id; if (!location.hash.startsWith('#/vote/' + id)) return;
+  const id = box.dataset.id; if (!hash49().startsWith('#/vote/' + id)) return;
   let R; try { R = await rpc2('vote_results', { p_campaign: id }); } catch (e) { return; }
   if (!document.body.contains(box)) return;
   R.sort((a, b) => b.votes - a.votes || a.name.localeCompare(b.name));

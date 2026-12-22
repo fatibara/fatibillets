@@ -2152,3 +2152,27 @@ div.chart>i{display:block;flex:1;background:var(--o);border-radius:4px 4px 0 0;m
 .g48-m{overflow-wrap:anywhere}
 .g48-n{display:flex;gap:8px;align-items:flex-start}
 .g48-n>.ico,.g48-n>svg{flex:none;margin-top:2px}
+
+/* lot 62 : Direction — concours et cagnottes */
+.ac49-t{margin-bottom:14px}.ac49-t a{display:inline-flex;align-items:center;gap:6px}
+.ac49-s{max-width:340px;margin:0}
+.ac49-l{display:grid;gap:12px}
+.ac49-c{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 14px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff}
+.ac49-c[hidden]{display:none}
+.ac49-im{display:flex;gap:6px}
+.ac49-im a,.ac49-no{width:64px;height:64px;border-radius:10px;overflow:hidden;background:var(--gray-bg);display:grid;place-items:center;flex:none}
+.ac49-im img{width:100%;height:100%;object-fit:cover;display:block}
+.ac49-no{width:auto;padding:0 10px;grid-auto-flow:column;gap:6px;color:var(--mut)}
+.ac49-b{display:grid;gap:4px;min-width:0}.ac49-b b{overflow-wrap:anywhere}
+.ac49-a{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--line)}
+.ac49-imgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.ac49-img{border:1px dashed var(--line);border-radius:12px;padding:10px;display:grid;gap:8px;align-content:start}
+.ac49-img .pv{height:120px;border-radius:8px;background:var(--gray-bg) center/cover no-repeat;display:grid;place-items:center;color:var(--mut);font-size:.8rem}
+.ac49-img input[type=file]{max-width:100%;font-size:.82rem}
+.ac49-rm{display:flex;gap:6px;align-items:center;font-size:.82rem;color:var(--red)}
+.ac49-cs{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.ac49-cd{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.ac49-cd .ph{aspect-ratio:1;background:var(--gray-bg) center/cover no-repeat;display:grid;place-items:center;font-weight:800;font-size:1.6rem;color:var(--mut)}
+.ac49-cd .bd{padding:10px;display:grid;gap:4px;flex:1}
+.ac49-cd .row{gap:6px;margin-top:6px;flex-wrap:nowrap}
+@media(max-width:560px){.ac49-c{grid-template-columns:minmax(0,1fr)}.ac49-im a,.ac49-no{width:56px;height:56px}.ac49-s{max-width:none;width:100%}}
