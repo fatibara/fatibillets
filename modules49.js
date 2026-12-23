@@ -260,4 +260,4 @@ ADMIN_R.cagnottes = async () => {
 
 if (typeof EN === 'object') Object.assign(EN, { 'Concours et votes': 'Contests and votes', 'Cagnottes': 'Pots', 'Tous les votes': 'All votes', 'Masquer': 'Hide', 'Remettre en ligne': 'Put back online', 'Masqué par la Direction': 'Hidden by management' });
 
-boot();
+// boot() est désormais appelé par modules50.js.

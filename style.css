@@ -2176,3 +2176,7 @@ div.chart>i{display:block;flex:1;background:var(--o);border-radius:4px 4px 0 0;m
 .ac49-cd .bd{padding:10px;display:grid;gap:4px;flex:1}
 .ac49-cd .row{gap:6px;margin-top:6px;flex-wrap:nowrap}
 @media(max-width:560px){.ac49-c{grid-template-columns:minmax(0,1fr)}.ac49-im a,.ac49-no{width:56px;height:56px}.ac49-s{max-width:none;width:100%}}
+/* lot 63 : cagnottes — dates, collecte à venir */
+.gp50-d{display:flex;gap:8px;align-items:flex-start;justify-content:center;margin:12px 0 0;font-size:.92rem;opacity:.95;text-align:left}
+.gp50-d .ic{flex:none;margin-top:2px}
+.gp50-soon h3{display:flex;gap:8px;align-items:center}

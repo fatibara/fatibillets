@@ -6,7 +6,7 @@ const q = async p => { const r = await p; if (r.error) throw new Error(/schema c
 const rpc2 = (n, a) => q(sb.rpc(n, a));
 const grad = x => `background:linear-gradient(135deg,${esc(x.color1)},${esc(x.color2)})`;
 const cStatus = c => c.suspended ? ['Suspendu', 'red'] : Date.now() < ts(c.starts_at) ? ['À venir', 'blue'] : Date.now() > ts(c.ends_at) ? ['Clôturé', 'gray'] : ['Ouvert', 'green'];
-const pStatus = (p, collected) => p.suspended ? ['Suspendue', 'red'] : Date.now() > ts(p.ends_at) ? ['Clôturée', 'gray'] : collected >= p.goal ? ['Objectif atteint', 'green'] : ['En cours', 'orange'];
+const pStatus = (p, collected) => p.suspended ? ['Suspendue', 'red'] : Date.now() > ts(p.ends_at) ? ['Clôturée', 'gray'] : p.starts_at && Date.now() < ts(p.starts_at) ? ['À venir', 'blue'] : collected >= p.goal ? ['Objectif atteint', 'green'] : ['En cours', 'orange'];
 const local = v => { const d = new Date(ts(v)); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const endOfDay = s => new Date(s + 'T23:59:00').toISOString();
 
