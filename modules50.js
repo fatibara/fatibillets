@@ -56,4 +56,4 @@ F.contrib3 = async (f, form) => {
 
 if (typeof EN === 'object') Object.assign(EN, { 'Bientôt ouverte': 'Opening soon', 'À venir': 'Upcoming', 'Message de soutien': 'Message of support' });
 
-boot();
+// boot() est désormais appelé par modules51.js.
