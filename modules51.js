@@ -216,4 +216,4 @@ A.evArch64 = el => {
 
 if (typeof EN === 'object') Object.assign(EN, { 'Inscriptions': 'Registrations', 'Retirer de ma liste': 'Remove from my list', 'Suppression impossible': 'Cannot delete', 'Toutes les cagnottes': 'All pots', 'Toutes les inscriptions': 'All registrations' });
 
-boot();
+// boot() est désormais appelé par modules52.js.

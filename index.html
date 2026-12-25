@@ -3,6 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- prefetch:start (généré par tools/build-bundle.mjs) -->
+<script>(function(){try{
+var U="https://kifqplrxzpwjynpbmpfb.supabase.co/rest/v1/",K="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtpZnFwbHJ4enB3anlucGJtcGZiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ2NTk2NTcsImV4cCI6MjExMDIzNTY1N30.TdtH1yJjUsTlDMDogSENGHQ5jQ6LNN_vHIDSYm-karA",T0=Date.now(),P={},of=window.fetch;
+if(!of||!window.Promise)return;
+for(var i=0;i<localStorage.length;i++){if(/^sb-.*-auth-token$/.test(localStorage.key(i)||''))return;}
+var H={apikey:K,Authorization:'Bearer '+K};
+var no=function(){return null;};
+["events?select=*%2Cevent_dates%21event_dates_event_id_fkey%28*%2Ctiers%21tiers_date_id_fkey%28*%29%29","categories?select=*&order=position.asc","countries?select=*&order=name.asc","currencies?select=*&order=code.asc","settings?select=key%2Cvalue","site_settings?select=key%2Cvalue","cities?select=country_code%2Cname%2Cregion&active=eq.true&order=position.asc","stations?select=city&active=eq.true","cities?select=name&country_code=eq.GN"].forEach(function(p){P['GET '+U+p]=of(U+p,{headers:H}).catch(no);});
+["rpc/availability"].forEach(function(p){P['POST '+U+p]=of(U+p,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:'{}'}).catch(no);});
+window.fetch=function(u,o){
+try{var m=((o&&o.method)||'GET').toUpperCase(),s=typeof u==='string'?u:(u&&u.href)||'',k=m+' '+s,pr=P[k];
+if(pr){delete P[k];var h=o&&o.headers,a=h&&(typeof h.get==='function'?h.get('Authorization'):(h.Authorization||h.authorization));
+if(Date.now()-T0<30000&&a==='Bearer '+K&&(m==='GET'||!o.body||o.body==='{}')){var args=arguments;return pr.then(function(r){return r&&r.ok?r:of.apply(window,args);});}}
+}catch(e){}
+return of.apply(window,arguments);};
+}catch(e){}})();</script>
+<!-- prefetch:end -->
 <title>FatiBillets — Billetterie en ligne</title>
 <meta name="description" content="FatiBillets : réservez vos billets de concerts, festivals, spectacles et conférences. Billets sécurisés par QR code.">
 <meta property="og:site_name" content="FatiBillet">
@@ -25,7 +42,8 @@
 <link rel="dns-prefetch" href="https://kifqplrxzpwjynpbmpfb.supabase.co">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap"></noscript>
 <link rel="stylesheet" href="style.css?v=55">
 </head>
 <body>
@@ -51,8 +69,8 @@
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <!-- scripts:start (généré par tools/build-bundle.mjs) -->
-<script src="bundle.js?v=4286b10bc8"></script>
-<script>window.FB_BUNDLE || document.write('<script src="lib/qrcode.js?v=4c79be16"><\/script><script src="lib/supabase.js?v=34035ac7"><\/script><script src="config.js?v=a7510ded"><\/script><script src="app.js?v=8215cdeb"><\/script><script src="modules.js?v=ad9607a3"><\/script><script src="modules2.js?v=4749f891"><\/script><script src="modules3.js?v=7e39a9bf"><\/script><script src="modules4.js?v=a2a773ef"><\/script><script src="modules5.js?v=0eb1e870"><\/script><script src="modules6.js?v=7c993183"><\/script><script src="modules7.js?v=002af47e"><\/script><script src="modules8.js?v=99b74c45"><\/script><script src="modules9.js?v=e323fde8"><\/script><script src="modules10.js?v=f38c3f48"><\/script><script src="modules11.js?v=760ccd07"><\/script><script src="modules12.js?v=a6897102"><\/script><script src="modules13.js?v=96471eda"><\/script><script src="modules14.js?v=a6cf6f9d"><\/script><script src="modules15.js?v=772ce807"><\/script><script src="modules16.js?v=eeaccab7"><\/script><script src="modules17.js?v=d5a76864"><\/script><script src="modules18.js?v=22e2acd5"><\/script><script src="modules19.js?v=5e9e1c63"><\/script><script src="modules20.js?v=0c9b8d12"><\/script><script src="modules21.js?v=8b3ba147"><\/script><script src="modules22.js?v=e75758ff"><\/script><script src="modules23.js?v=35b38a3b"><\/script><script src="modules24.js?v=bec40972"><\/script><script src="modules25.js?v=c99b5c1c"><\/script><script src="modules26.js?v=ed642585"><\/script><script src="modules27.js?v=8b19141a"><\/script><script src="modules28.js?v=b8980c3d"><\/script><script src="modules29.js?v=f627a126"><\/script><script src="modules30.js?v=f8606c13"><\/script><script src="modules31.js?v=31483023"><\/script><script src="modules32.js?v=9e98c39e"><\/script><script src="modules33.js?v=aa05d1a0"><\/script><script src="modules34.js?v=13f693e8"><\/script><script src="modules35.js?v=028b19af"><\/script><script src="modules36.js?v=38611557"><\/script><script src="modules37.js?v=943a12f7"><\/script><script src="modules38.js?v=0d952b72"><\/script><script src="modules39.js?v=25fe48fc"><\/script><script src="modules40.js?v=b494c36e"><\/script><script src="modules41.js?v=a6918d77"><\/script><script src="modules42.js?v=695186c1"><\/script><script src="modules43.js?v=ad9093bd"><\/script><script src="modules44.js?v=c16d626d"><\/script><script src="modules45.js?v=61de5036"><\/script><script src="modules46.js?v=854a7dcb"><\/script><script src="modules47.js?v=c861b8f4"><\/script><script src="modules48.js?v=5b3b27f5"><\/script><script src="modules49.js?v=9de5e556"><\/script><script src="modules50.js?v=90d05ea1"><\/script><script src="modules51.js?v=6d1f9c9e"><\/script>');</script>
+<script src="bundle.js?v=e6899573bf"></script>
+<script>window.FB_BUNDLE || document.write('<script src="lib/qrcode.js?v=4c79be16"><\/script><script src="lib/supabase.js?v=34035ac7"><\/script><script src="config.js?v=a7510ded"><\/script><script src="app.js?v=8215cdeb"><\/script><script src="modules.js?v=ad9607a3"><\/script><script src="modules2.js?v=4749f891"><\/script><script src="modules3.js?v=7e39a9bf"><\/script><script src="modules4.js?v=a2a773ef"><\/script><script src="modules5.js?v=0eb1e870"><\/script><script src="modules6.js?v=7c993183"><\/script><script src="modules7.js?v=002af47e"><\/script><script src="modules8.js?v=99b74c45"><\/script><script src="modules9.js?v=e323fde8"><\/script><script src="modules10.js?v=f38c3f48"><\/script><script src="modules11.js?v=760ccd07"><\/script><script src="modules12.js?v=a6897102"><\/script><script src="modules13.js?v=96471eda"><\/script><script src="modules14.js?v=a6cf6f9d"><\/script><script src="modules15.js?v=772ce807"><\/script><script src="modules16.js?v=eeaccab7"><\/script><script src="modules17.js?v=d5a76864"><\/script><script src="modules18.js?v=22e2acd5"><\/script><script src="modules19.js?v=5e9e1c63"><\/script><script src="modules20.js?v=0c9b8d12"><\/script><script src="modules21.js?v=8b3ba147"><\/script><script src="modules22.js?v=e75758ff"><\/script><script src="modules23.js?v=35b38a3b"><\/script><script src="modules24.js?v=bec40972"><\/script><script src="modules25.js?v=c99b5c1c"><\/script><script src="modules26.js?v=ed642585"><\/script><script src="modules27.js?v=8b19141a"><\/script><script src="modules28.js?v=b8980c3d"><\/script><script src="modules29.js?v=f627a126"><\/script><script src="modules30.js?v=f8606c13"><\/script><script src="modules31.js?v=31483023"><\/script><script src="modules32.js?v=9e98c39e"><\/script><script src="modules33.js?v=aa05d1a0"><\/script><script src="modules34.js?v=13f693e8"><\/script><script src="modules35.js?v=028b19af"><\/script><script src="modules36.js?v=38611557"><\/script><script src="modules37.js?v=943a12f7"><\/script><script src="modules38.js?v=0d952b72"><\/script><script src="modules39.js?v=25fe48fc"><\/script><script src="modules40.js?v=b494c36e"><\/script><script src="modules41.js?v=a6918d77"><\/script><script src="modules42.js?v=695186c1"><\/script><script src="modules43.js?v=ad9093bd"><\/script><script src="modules44.js?v=c16d626d"><\/script><script src="modules45.js?v=61de5036"><\/script><script src="modules46.js?v=854a7dcb"><\/script><script src="modules47.js?v=c861b8f4"><\/script><script src="modules48.js?v=5b3b27f5"><\/script><script src="modules49.js?v=9de5e556"><\/script><script src="modules50.js?v=90d05ea1"><\/script><script src="modules51.js?v=6bf4fa5c"><\/script><script src="modules52.js?v=4e7cd3da"><\/script>');</script>
 <!-- scripts:end -->
 </body>
 </html>
