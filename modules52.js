@@ -48,4 +48,4 @@ VIEWS.transport = async (...args) => {
   return _tr45(...args);
 };
 
-boot();
+// boot() est désormais appelé par modules53.js.
