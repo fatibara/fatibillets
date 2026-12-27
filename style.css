@@ -2239,3 +2239,55 @@ div.chart>i{display:block;flex:1;background:var(--o);border-radius:4px 4px 0 0;m
   .mh53-p{right:0;left:0;bottom:0;top:auto;width:100%;height:calc(100dvh - 40px);max-height:none;border-radius:20px 20px 0 0}
 }
 @media print{.mh53{display:none!important}}
+/* ===== Lot 68 : messages globaux (bandeau) ===== */
+.ann54{display:flex;flex-direction:column}
+.ann54[hidden]{display:none}
+.ann54-i{border-bottom:1px solid rgba(0,0,0,.06)}
+.ann54-in{display:flex;align-items:flex-start;gap:10px;padding-top:10px;padding-bottom:10px}
+.ann54-ic{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.6)}
+.ann54-ic svg{width:16px;height:16px}
+.ann54-t{flex:1;min-width:0;font-size:.9rem;line-height:1.45}
+.ann54-t b{margin-right:6px}
+.ann54-t span{white-space:pre-wrap;word-break:break-word}
+.ann54-t a{font-weight:700;color:inherit;text-decoration:underline;white-space:nowrap}
+.ann54-x{flex:none;border:0;background:transparent;color:inherit;font-size:1.4rem;line-height:1;width:32px;height:32px;border-radius:8px;cursor:pointer;opacity:.7}
+.ann54-x:hover{opacity:1;background:rgba(0,0,0,.06)}
+.b54-info{background:#eaf2ff;color:#123a73}
+.b54-imp{background:#fff3e2;color:#7a3d00}
+.b54-urg{background:#fde8e8;color:#8a1111}
+.b54-urg .ann54-ic{background:#c62828;color:#fff}
+.ann54-aud{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ann54-aud legend{font-weight:700;margin-bottom:6px;font-size:.88rem}
+.ann54-ck{display:flex;align-items:flex-start;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+.ann54-ck input{width:auto;margin-top:3px}
+.ann54-ck span{display:flex;flex-direction:column;gap:2px}
+.ann54-list{display:flex;flex-direction:column;gap:10px}
+.ann54-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px}
+@media (max-width:720px){
+  .ann54-in{padding-top:8px;padding-bottom:8px}
+  .ann54-t{font-size:.85rem}
+  .ann54-aud{grid-template-columns:1fr}
+  .ann54-row{flex-direction:column}
+}
+@media print{.ann54{display:none!important}}
+/* ===== Lot 68 : billet avec son propre dessin ===== */
+.tk55{position:relative;overflow:hidden;background:#fff;box-sizing:border-box;border:.2mm solid #ddd;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tk55-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tk55-vide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1mm;background:repeating-linear-gradient(45deg,#f6f1ea,#f6f1ea 3mm,#efe7dc 3mm,#efe7dc 6mm);color:#7a6a58;font-size:3mm;text-align:center;padding:4mm}
+.tk55-q{position:absolute;box-sizing:border-box;background:#fff;border-radius:1.6mm;display:flex;flex-direction:column;align-items:center;gap:.5mm;color:#111;line-height:1.15;text-align:center;box-shadow:0 0 0 .25mm rgba(0,0,0,.12)}
+.tk55-qr{background:#fff}
+.tk55-qr svg{width:100%;height:100%;display:block}
+.tk55-n{font-size:1em;letter-spacing:.02em;word-break:break-all}
+.tk55-t{font-size:.85em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tk55-fb{height:1.9em;max-width:90%;object-fit:contain;margin-top:.3mm}
+.tk55-p-d{right:3%;top:50%;transform:translateY(-50%)}
+.tk55-p-g{left:3%;top:50%;transform:translateY(-50%)}
+.tk55-p-bd{right:3%;bottom:4%}
+.tk55-p-hd{right:3%;top:4%}
+.tk55-p-bg{left:3%;bottom:4%}
+.tk55-p-hg{left:3%;top:4%}
+.ds55-cur{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ds55-cur img{height:54px;max-width:160px;object-fit:contain;border:1px solid var(--line);border-radius:8px;background:#fff}
+.tk55-row{flex-direction:row;align-items:center;gap:1mm;width:auto}
+.tk55-c{display:flex;flex-direction:column;align-items:flex-start;gap:.3mm;text-align:left;white-space:nowrap}
+.tk55-c .tk55-fb{height:1.7em;margin:0}

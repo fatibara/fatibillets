@@ -214,4 +214,4 @@ F.mh53Find = async f => { UI.mh53q = (f.get('q') || '').trim().slice(0, 80); awa
 
 if (typeof EN === 'object') Object.assign(EN, { 'MOHTRA AI': 'MOHTRA AI', 'Parler à un conseiller': 'Talk to an advisor', 'Toutes les conversations': 'All conversations' });
 
-boot();
+// boot() est désormais appelé par modules54.js.
