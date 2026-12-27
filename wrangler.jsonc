@@ -1,0 +1,13 @@
+// Réglages Cloudflare du site FatiBillets (Worker « fatibillets »).
+// Le site est servi tel quel depuis le dossier du dépôt, sauf les fichiers listés dans .assetsignore.
+// Le petit programme worker.js ne tourne que pour les liens partagés (aperçus WhatsApp) : le reste est gratuit et direct.
+{
+  "name": "fatibillets",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/index.html", "/api/*", "/e/*", "/vote/*", "/classement/*", "/ceremonie/*", "/candidat/*", "/cagnotte/*", "/inscription/*", "/lieu/*", "/organisateur/*", "/compagnie/*"]
+  }
+}
