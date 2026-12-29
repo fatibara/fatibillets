@@ -2291,3 +2291,11 @@ div.chart>i{display:block;flex:1;background:var(--o);border-radius:4px 4px 0 0;m
 .tk55-row{flex-direction:row;align-items:center;gap:1mm;width:auto}
 .tk55-c{display:flex;flex-direction:column;align-items:flex-start;gap:.3mm;text-align:left;white-space:nowrap}
 .tk55-c .tk55-fb{height:1.7em;margin:0}
+
+/* ===== Lot 69 : recherche d'événements (admin) ===== */
+.ev56-s{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.ev56-in{flex:1;min-width:220px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card,#fff)}
+.ev56-in svg{width:18px;height:18px;flex:none;opacity:.6;fill:none;stroke:currentColor;stroke-width:2}
+.ev56-in input{flex:1;border:0;outline:0;background:transparent;padding:11px 0;font:inherit;min-width:0}
+.ev56-in:focus-within{border-color:var(--accent,#F26A0F);box-shadow:0 0 0 3px rgba(242,106,15,.15)}
+.ev56-vide{margin:10px 0 0}

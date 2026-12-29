@@ -185,4 +185,4 @@ A.pdPrint = async function (el) {
   return _pdPrint55.call(this, el);
 };
 
-boot();
+// boot() est désormais appelé par modules56.js.
