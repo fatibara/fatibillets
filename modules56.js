@@ -64,4 +64,4 @@ F.ev56Purge = async (f, form) => {
   $('#dlg').close(); DATA = null; toast('Événement supprimé définitivement.'); await render();
 };
 
-boot();
+// boot() est désormais appelé par modules57.js.
